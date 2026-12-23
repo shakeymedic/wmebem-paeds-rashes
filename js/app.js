@@ -233,7 +233,7 @@
       (r.aka ? '<p class="aka">' + esc(r.aka) + '</p>' : '') +
       '<p class="lead">' + esc(r.oneLine) + '</p>' +
       '<figure class="fig">' + picture(r) + '<figcaption>' + (r.image
-        ? 'Example photo. <a href="' + esc(r.creditUrl) + '" target="_blank" rel="noopener">' + esc(r.credit) + '</a>'
+        ? 'Example photo' + (r.photoNote ? ': ' + esc(r.photoNote) : '') + '. <a href="' + esc(r.creditUrl) + '" target="_blank" rel="noopener">' + esc(r.credit) + '</a>'
         : 'Drawing of the pattern on lighter and darker skin. Use the source links below for clinical photographs.') + '</figcaption></figure>' +
       section('How to recognise it', list(r.recognise)) +
       section('On brown and black skin', r.darkSkin ? '<p>' + esc(r.darkSkin) + '</p>' : '', 'tone') +

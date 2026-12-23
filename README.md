@@ -17,7 +17,8 @@ After editing, bump `CACHE` in `sw.js` and `REVIEWED` in `js/app.js`.
 
 ## Pictures
 
-- Photos in `images/` are from Wikimedia Commons; credit and licence are shown under each photo and in the footer. Thirteen were added in December 2026 as screen captures of the Commons 800 px previews, so they are resized, and the guttate psoriasis photo is cropped. CC BY-SA photos stay under that licence.
+- Every card has a photo. A `photoNote` on a card says what its photo shows when that differs from the card title.
+- Photos in `images/` are from Wikimedia Commons, plus three from CC BY 4.0 case reports (DRESS, erythroderma, toxic shock); credit and licence are shown under each photo and in the footer. Thirteen were added in December 2026 as screen captures of the Commons 800 px previews, so they are resized, and the guttate psoriasis photo is cropped. CC BY-SA photos stay under that licence.
 - Pattern drawings (`js/art.js`) are our own work and show each pattern on lighter and darker skin.
 - PCDS and DermNet text and images are their owners' copyright. Content here is written in our own words and links to them; their images are not reused.
 

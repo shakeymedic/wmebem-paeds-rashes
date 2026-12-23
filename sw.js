@@ -1,5 +1,5 @@
 /* Offline cache for Rashes in the ED. Change CACHE when any file below changes. */
-const CACHE = 'ed-rashes-v2';
+const CACHE = 'ed-rashes-v3';
 const FILES = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest',
   'js/theme-init.js', 'js/art.js', 'js/data-emergency.js', 'js/data-urgent.js', 'js/data-common.js', 'js/finder.js', 'js/app.js', 'sw-register.js',
@@ -7,7 +7,8 @@ const FILES = [
   'images/meningococcal-septicaemia.jpg', 'images/sjs-mucosal.jpg', 'images/eczema-herpeticum.jpg', 'images/kawasaki-strawberry-tongue.jpg',
   'images/ssss.jpg', 'images/scarlet-fever.jpg', 'images/hand-foot-mouth.jpg', 'images/slapped-cheek.jpg', 'images/chickenpox.jpg',
   'images/hsp.jpg', 'images/urticaria.jpg', 'images/impetigo.jpg',
-  'images/measles.jpg', 'images/shingles.jpg', 'images/scabies-hand.jpg', 'images/erythema-migrans.jpg', 'images/cellulitis-leg.jpg', 'images/erythema-multiforme.jpg', 'images/pityriasis-rosea.jpg', 'images/tinea-corporis.jpg', 'images/erythema-nodosum.jpg', 'images/guttate-psoriasis.jpg', 'images/mpox-stages.jpg', 'images/herpes-labialis.jpg', 'images/angioedema-lips.jpg'
+  'images/measles.jpg', 'images/shingles.jpg', 'images/scabies-hand.jpg', 'images/erythema-migrans.jpg', 'images/cellulitis-leg.jpg', 'images/erythema-multiforme.jpg', 'images/pityriasis-rosea.jpg', 'images/tinea-corporis.jpg', 'images/erythema-nodosum.jpg', 'images/guttate-psoriasis.jpg', 'images/mpox-stages.jpg', 'images/herpes-labialis.jpg', 'images/angioedema-lips.jpg',
+  'images/hives-trunk.jpg', 'images/necrotising-fasciitis.jpg', 'images/toxic-shock.jpg', 'images/dress.jpg', 'images/erythroderma.jpg', 'images/pustular-psoriasis.jpg', 'images/neonatal-herpes.jpg', 'images/periorbital-cellulitis.jpg', 'images/petechiae-leg.jpg', 'images/bruise-thigh.jpg', 'images/vasculitis-leg.jpg', 'images/bullous-pemphigoid.jpg', 'images/syphilis-palms.jpg', 'images/viral-rash.jpg', 'images/roseola.jpg', 'images/drug-rash.jpg', 'images/eczema-arm.jpg', 'images/insect-bites.jpg', 'images/venous-eczema.jpg', 'images/molluscum.jpg', 'images/gianotti-crosti.jpg'
 ];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
