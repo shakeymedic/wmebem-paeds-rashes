@@ -164,3 +164,7 @@ dialog[open] { display: flex; flex-direction: column; }
   .top, .foot, .tabs { display: none; }
   body { background: #fff; }
 }
+
+/* Images whose licence forbids changes are shown whole, never cropped. */
+.option-pic img.whole, .tile-pic img.whole { object-fit: contain; }
+.fig img.whole { object-fit: contain; height: auto; max-height: none; }

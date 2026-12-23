@@ -26,7 +26,7 @@
   function ageLabel(r) { return r.ages.length === 2 ? 'Adults and children' : (r.ages[0] === 'child' ? 'Children' : 'Adults'); }
 
   function picture(r, cls) {
-    if (r.image) return '<img class="' + (cls || '') + '" src="' + esc(r.image) + '" alt="Photo: ' + esc(r.name) + '" loading="lazy">';
+    if (r.image) return '<img class="' + (cls || '') + (r.whole ? ' whole' : '') + '" src="' + esc(r.image) + '" alt="Photo: ' + esc(r.name) + '" loading="lazy">';
     return window.rashArt(r.patterns[0], 'Drawing: ' + (patternOf(r.patterns[0]) || {}).label);
   }
   function optionPicture(o) {
