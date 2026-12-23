@@ -78,6 +78,7 @@ window.RASH_DATA.push(
     image: 'images/scarlet-fever.jpg',
     credit: 'Estreya at English Wikipedia, CC BY-SA 2.5, via Wikimedia Commons',
     creditUrl: 'https://commons.wikimedia.org/wiki/File:Scarlet_fever_2.jpg',
+    photoNote: 'the rash is felt more than seen, and a photo cannot show the sandpaper texture',
     oneLine: 'Sore throat and fever, then a fine rough rash like sandpaper. Treat with antibiotics and notify.',
     recognise: [
       'Mostly ages 2 to 8. Fever, sore throat and swollen neck glands, sometimes headache and vomiting.',
@@ -93,7 +94,8 @@ window.RASH_DATA.push(
       'Penicillin allergy (NICE CKS): from 6 months of age, azithromycin for 5 days or clarithromycin for 10 days; under 6 months, clarithromycin for 10 days; in pregnancy or within 28 days of childbirth, erythromycin for 10 days.',
       'Admit if symptoms are severe, a serious complication is suspected, or the risk of complications is high (NICE CKS).',
       'Scarlet fever is notifiable. NICE CKS says to notify the local health protection team within 3 days of suspecting it.',
-      'An unwell child with scarlet fever may have invasive group A streptococcal infection. Look for sepsis, severe localised pain, pneumonia or empyema, and treat as sepsis.'
+      'An unwell child with scarlet fever may have invasive group A streptococcal infection. Look for sepsis, severe localised pain, pneumonia or empyema, and treat as sepsis.',
+      'Adults: phenoxymethylpenicillin 500 mg four times a day for 10 days.'
     ],
     disposition: 'Home if well.',
     advice: ['Stay off nursery, school or work until 24 hours after the first dose of antibiotic. Finish the course. Come back if things get worse or are no better after 7 days. Chickenpox or flu at the same time as scarlet fever raises the risk of serious infection, so return if your child gets worse.'],
@@ -146,9 +148,11 @@ window.RASH_DATA.push(
     level: 'common',
     ages: ['child', 'adult'],
     patterns: ['macpap'],
-    image: 'images/slapped-cheek.jpg',
-    credit: 'Andrew Kerr, Public domain, via Wikimedia Commons',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:Fifth_disease.jpg',
+    image: 'images/dermnet-slapped-cheek.jpg',
+    whole: true,
+    credit: '© DermNet, CC BY-NC-ND 4.0, shown unchanged',
+    creditUrl: 'https://dermnetnz.org/topics/erythema-infectiosum',
+    photoNote: 'the lacy rash on a forearm, which follows the bright red cheeks',
     oneLine: 'Bright red cheeks in a well child, then a lacy rash on the limbs. The people at risk are the contacts.',
     recognise: [
       'Mostly ages 4 to 10, in winter and spring. A mild cold-like illness may come first.',
@@ -285,7 +289,8 @@ window.RASH_DATA.push(
       'Widespread non-bullous impetigo: a short course of a topical or an oral antibiotic.',
       'Bullous impetigo, or a patient who is unwell or at high risk of complications: an oral antibiotic. Flucloxacillin for 5 days is first choice (adults 500 mg four times a day; children by mouth from the BNFC: 1 month to 1 year 62.5 to 125 mg, 2 to 9 years 125 to 250 mg, 10 to 17 years 250 to 500 mg, each four times a day).',
       'Do not combine topical and oral antibiotics.',
-      'Treat the underlying eczema or scabies.'
+      'Treat the underlying eczema or scabies.',
+      'Penicillin allergy: clarithromycin, or erythromycin in pregnancy (NICE NG153).'
     ],
     disposition: 'Home. Refer if there are signs of deeper infection, widespread disease in a baby or an immunosuppressed patient.',
     advice: ['Stay off nursery, school or work until all the sores have formed scabs or until 2 days after starting an antibiotic (UKHSA). Wash hands, do not share towels, and do not pick.'],
@@ -355,10 +360,13 @@ window.RASH_DATA.push(
       'Treat all household members and close physical contacts at the same time, whether or not they itch.',
       'Wash bedding and clothing on a hot cycle at the time of each treatment.',
       'Treat any bacterial infection on top.',
-      'Crusted scabies, or an outbreak in a care home or ward: tell infection control and the health protection team and take dermatology advice.'
+      'Crusted scabies, or an outbreak in a care home or ward: tell infection control and the health protection team and take dermatology advice.',
+      'Babies under 2 months: get paediatric or dermatology advice before treating. Children under 2 years should be treated under medical supervision.',
+      'Crusted scabies, or failure of permethrin: oral ivermectin is an option on specialist advice.'
     ],
     disposition: 'Home.',
     advice: ['Itch often lasts for several weeks after successful treatment. UKHSA: children aged 5 and under, and anyone who cannot follow the hygiene advice, stay away from nursery or school until 24 hours after the first treatment.'],
+    pitfalls: ['Severe or persistent scabies in a child can be a sign of neglect (NICE CG89). Ask about the home and follow your safeguarding procedure if concerned.'],
     sources: [
       { label: 'PCDS: Scabies (photos)', url: 'https://www.pcds.org.uk/clinical-guidance/scabies' },
       { label: 'NHS: Scabies', url: 'https://www.nhs.uk/conditions/scabies/' },
@@ -384,6 +392,7 @@ window.RASH_DATA.push(
       'A large local reaction, with redness and swelling spreading over hours and itch more than pain, is inflammatory or allergic.',
       'Infection is suggested by worsening pain, warmth and redness after a day or two, pus, or fever.'
     ],
+    darkSkin: 'Bumps may be skin-coloured or dark, and often leave dark marks for months.',
     mimics: ['Scabies', 'Chickenpox', 'Cellulitis', 'Erythema migrans after a tick bite (not itchy or hot)', 'Shingles', 'Bullous pemphigoid'],
     actions: [
       'NICE NG182: do not offer an antibiotic for a bite or sting when there are no symptoms or signs of infection.',
@@ -422,7 +431,8 @@ window.RASH_DATA.push(
       'NICE NG95: diagnose Lyme disease clinically when erythema migrans is present. Do not wait for serology.',
       'Adults and young people aged 12 and over: doxycycline 100 mg twice a day, or 200 mg once a day, for 21 days. Alternative: amoxicillin 1 g three times a day for 21 days.',
       'Children under 12: doses by age and weight are in NICE NG95 and the BNFC.',
-      'Ask about facial weakness, other neurological symptoms, palpitations, fainting and joint swelling. Any of these changes the treatment and needs specialist discussion.'
+      'Ask about facial weakness, other neurological symptoms, palpitations, fainting and joint swelling. Any of these changes the treatment and needs specialist discussion.',
+      'Pregnancy: do not use doxycycline. Amoxicillin is the usual alternative; check NICE NG95 and the BNF.'
     ],
     disposition: 'Home with GP follow-up.',
     sources: [
@@ -445,7 +455,7 @@ window.RASH_DATA.push(
     oneLine: 'Both lower legs red, itchy and scaly in a well, afebrile older adult. Bilateral cellulitis is extremely rare.',
     recognise: [
       'Venous (gravitational) eczema: red, itchy, dry and scaly or weepy skin around the gaiter area, often on both legs, with brown staining, varicose veins and swelling.',
-      'Acute lipodermatosclerosis: tender, red, warm, firm skin above the ankle, usually on both legs, in an afebrile patient. In time the leg takes on an upside-down bottle shape.',
+      'Acute lipodermatosclerosis: tender, red, warm, firm skin above the ankle, on one or both legs, in an afebrile patient. In time the leg takes on an upside-down bottle shape.',
       'Against cellulitis: both legs, itch, a long history, no fever, normal or near-normal inflammatory markers, and repeated courses of antibiotics that did not help.'
     ],
     darkSkin: 'Look for brown or purple-black staining, scale and thickening rather than redness.',
@@ -481,6 +491,7 @@ window.RASH_DATA.push(
       'Herpetic whitlow: painful grouped blisters on a fingertip. It looks like a bacterial pulp infection.',
       'Other sites: the face of people in contact sports, the buttock, and the eye (red painful eye with blisters on the lid).'
     ],
+    darkSkin: 'The red base may not show. Look for the grouped blisters and crusts.',
     mimics: ['Hand, foot and mouth disease', 'Herpangina (ulcers at the back of the mouth only)', 'Impetigo', 'Shingles (one dermatome)', 'Bacterial paronychia or pulp infection for whitlow'],
     actions: [
       'Gingivostomatitis: assess hydration, give paracetamol or ibuprofen and fluids. NICE CKS says to consider an oral antiviral for a first episode of oral herpes in a healthy person, and for immunosuppressed people, for at least 5 days. BNFC oral aciclovir for herpes simplex: 100 mg five times a day from 1 to 23 months, 200 mg five times a day from 2 years, usually for 5 days.',
@@ -493,12 +504,14 @@ window.RASH_DATA.push(
     ],
     disposition: 'Home if drinking. Admit a child who cannot maintain hydration.',
     advice: ['No exclusion from school is needed for cold sores (UKHSA). Do not kiss babies while you have a cold sore.'],
+    pitfalls: ['Genital herpes in a child under 13 means sexual abuse must be suspected (NICE CG89), unless infection clearly came from the mother at birth. Consider it at 13 to 15. Follow your safeguarding procedure the same day.'],
     sources: [
       { label: 'NICE CKS: Herpes simplex, oral', url: 'https://cks.nice.org.uk/topics/herpes-simplex-oral/' },
       { label: 'BNFC: Aciclovir', url: 'https://bnfc.nice.org.uk/drugs/aciclovir/' },
       { label: 'PCDS: Herpes simplex (photos)', url: 'https://www.pcds.org.uk/clinical-guidance/herpes-simplex' },
       { label: 'DermNet: Herpes simplex (photos)', url: 'https://dermnetnz.org/topics/herpes-simplex' },
-      { label: 'NHS: Neonatal herpes', url: 'https://www.nhs.uk/conditions/neonatal-herpes/' }
+      { label: 'NHS: Neonatal herpes', url: 'https://www.nhs.uk/conditions/neonatal-herpes/' },
+      { label: 'NICE CG89: Child maltreatment, when to suspect maltreatment in under 18s', url: 'https://www.nice.org.uk/guidance/cg89/chapter/Recommendations' }
     ]
   },
   {
@@ -523,7 +536,7 @@ window.RASH_DATA.push(
     mimics: ['Discoid eczema', 'Psoriasis', 'Pityriasis rosea', 'Erythema migrans', 'Granuloma annulare (no scale)', 'Scalp abscess or impetigo for kerion'],
     actions: [
       'Body: a topical antifungal such as terbinafine or clotrimazole. Take skin scrapings first if the diagnosis is in doubt.',
-      'Scalp ringworm and kerion need oral antifungal treatment for weeks, so topical treatment alone fails. Send plucked hairs and scale for mycology and arrange GP or dermatology follow-up to start treatment.',
+      'Scalp ringworm and kerion need oral antifungal treatment for weeks, so topical treatment alone fails. Send plucked hairs and scale for mycology and arrange GP or dermatology follow-up to start treatment. A kerion can scar and leave permanent hair loss: discuss with dermatology or paediatrics promptly so that the oral antifungal is not delayed while waiting for mycology.',
       'Do not incise a kerion. Antibiotics are needed only if there is true bacterial infection on top.'
     ],
     disposition: 'Home.',
@@ -567,9 +580,10 @@ window.RASH_DATA.push(
     level: 'common',
     ages: ['child', 'adult'],
     patterns: ['scaly'],
-    image: 'images/guttate-psoriasis.jpg',
-    credit: 'Clyde.Barroww, CC0, cropped, via Wikimedia Commons',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:Guttate_psoriasis_on_the_flanks.jpg',
+    image: 'images/dermnet-guttate-psoriasis.jpg',
+    whole: true,
+    credit: '© DermNet, CC BY-NC-ND 4.0, shown unchanged',
+    creditUrl: 'https://dermnetnz.org/topics/guttate-psoriasis',
     oneLine: 'A sudden shower of small scaly spots on the trunk a week or so after a sore throat.',
     recognise: [
       'Children and young adults. Typically 7 to 10 days after a streptococcal throat infection.',
@@ -603,6 +617,7 @@ window.RASH_DATA.push(
       'A bump that becomes red, swollen and crusted is usually the immune response clearing it, not an infection.',
       'In adults, lesions on the genitals and lower abdomen are usually sexually acquired. Very many or large facial lesions suggest a weak immune system.'
     ],
+    darkSkin: 'Bumps are skin-coloured or paler. Inflammation around them looks dark, not red.',
     mimics: ['Viral warts', 'Chickenpox', 'Folliculitis', 'Milia', 'Mpox'],
     actions: ['Reassure. No treatment is needed in most children.', 'Treat surrounding eczema with emollient and a mild steroid.', 'A lesion on the eyelid margin with a red eye needs ophthalmology review.', 'Adults with genital lesions: offer a sexual health screen.'],
     disposition: 'Home. Bumps usually clear within 12 to 18 months.',
@@ -634,7 +649,7 @@ window.RASH_DATA.push(
     actions: [
       'Ask about sore throat, cough, weight loss, bowel symptoms, pregnancy, travel and new drugs.',
       'Reasonable first tests: full blood count, CRP, urea and electrolytes, liver function, a chest X-ray (for sarcoidosis and tuberculosis), a throat swab or streptococcal antibody titre, and a pregnancy test.',
-      'Rest, leg elevation and an NSAID if there is no contraindication.'
+      'Rest, leg elevation and an NSAID if there is no contraindication (avoid NSAIDs if inflammatory bowel disease is suspected).'
     ],
     disposition: 'Home with GP follow-up of the results. It usually settles within about 6 to 8 weeks.',
     sources: [
@@ -659,6 +674,7 @@ window.RASH_DATA.push(
       'The trunk is largely spared. Itch is mild or absent.',
       'It lasts 2 to 8 weeks.'
     ],
+    darkSkin: 'Bumps may be skin-coloured or brown, not pink.',
     mimics: ['Scabies', 'Insect bites', 'Hand, foot and mouth disease', 'Molluscum', 'IgA vasculitis (does not blanch)'],
     actions: ['Reassure. No tests are needed in a well child.', 'Emollient, and an antihistamine at night if itchy.'],
     disposition: 'Home.',

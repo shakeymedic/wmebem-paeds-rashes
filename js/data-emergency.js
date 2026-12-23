@@ -34,7 +34,9 @@ window.RASH_DATA.push(
       'Give IV ceftriaxone without delay (NICE NG240). BNF and BNFC dose for meningococcal disease: adults and children aged 12 to 17, 2 g every 12 hours or 4 g once daily; children aged 1 month to 11 years and under 50 kg, 100 mg/kg once daily (maximum 4 g; consider two divided doses if the daily total is over 2 g). Newborn babies have different doses: use the BNFC. In severe antibiotic allergy, get infection specialist advice; NICE says consider chloramphenicol.',
       'Treat shock with fluid boluses as set out in current Resuscitation Council UK and APLS guidance, and reassess after each one.',
       'Do not do a lumbar puncture if purpura is extensive or spreading, or if there is shock, a bleeding risk or signs of raised intracranial pressure.',
-      'A normal CRP or white cell count does not rule out meningococcal disease.'
+      'A normal CRP or white cell count does not rule out meningococcal disease.',
+      'If bacterial meningitis is strongly suspected in anyone over 3 months old, NICE NG240 advises IV dexamethasone with or just before the first antibiotic dose, without delaying the antibiotic. Do not give steroids routinely for meningococcal sepsis without meningitis.',
+      'For a child aged 9 to 11 who weighs 50 kg or more, check the BNFC for the dose band.'
     ],
     disposition: 'Admit all. Early paediatric or adult critical care involvement if shocked. Notify the local health protection team urgently on clinical suspicion, as close contacts may need antibiotic prophylaxis.',
     pitfalls: [
@@ -78,12 +80,13 @@ window.RASH_DATA.push(
       'No improvement after two IM doses: follow the RCUK refractory anaphylaxis algorithm and get critical care help.',
       'Antihistamines and steroids are not first-line treatment for anaphylaxis. Send a timed mast cell tryptase as your local pathway asks.'
     ],
-    disposition: 'Observe as RCUK guidance and your local policy set out. Discharge with adrenaline auto-injectors and training where indicated, written advice about a late (biphasic) reaction, and an allergy clinic referral.',
+    disposition: 'Observe for the period that NICE NG258, RCUK and your local policy set out, which is longer after a severe reaction or more than one dose of adrenaline. Under 16s who do not meet the discharge criteria are admitted under paediatrics (NICE NG258). Discharge with adrenaline auto-injectors and training where indicated, written advice about a late (biphasic) reaction, and an allergy clinic referral.',
     sources: [
       { label: 'Resuscitation Council UK: Emergency treatment of anaphylaxis (2021)', url: 'https://www.resus.org.uk/library/additional-guidance/guidance-anaphylaxis/emergency-treatment' },
       { label: 'RCUK anaphylaxis algorithm (PDF)', url: 'https://www.resus.org.uk/sites/default/files/2021-04/Anaphylaxis%20algorithm%202021.pdf' },
       { label: 'PCDS: Acute urticaria', url: 'https://www.pcds.org.uk/clinical-guidance/urticaria-acute-and-intermittant-urticaria' },
-      { label: 'DermNet: Anaphylaxis', url: 'https://dermnetnz.org/topics/anaphylaxis' }
+      { label: 'DermNet: Anaphylaxis', url: 'https://dermnetnz.org/topics/anaphylaxis' },
+      { label: 'NICE NG258: Anaphylaxis, assessment and referral after emergency treatment', url: 'https://www.nice.org.uk/guidance/ng258' }
     ]
   },
   {
@@ -98,7 +101,7 @@ window.RASH_DATA.push(
     creditUrl: 'https://commons.wikimedia.org/wiki/File:Mucosal_desquamation_in_a_person_with_Stevens%E2%80%93Johnson_syndrome.jpg',
     oneLine: 'Painful skin, mucosal erosions and skin that slides off, usually days to weeks after a new drug. Stop the drug today.',
     recognise: [
-      'A flu-like prodrome for a few days (fever, sore throat, sore red eyes), then tender or painful dusky red skin spreading from the trunk to the face and limbs over hours to days.',
+      'A flu-like prodrome for a few days (fever, sore throat, sore red eyes), then tender or painful dusky red skin starting on the face and upper trunk and spreading over hours to days.',
       'Blisters and erosions merge into sheets of skin loss. Skin pain is an early warning sign.',
       'Mucosal involvement is the rule: eyes, lips and mouth, and often genitals, airway and gut.',
       'Usually starts within days to a month of a new drug; anticonvulsants can take up to 2 months. Common culprits: allopurinol, sulfonamide antibiotics (including co-trimoxazole), carbamazepine, lamotrigine, phenytoin, phenobarbital and oxicam NSAIDs.',
@@ -115,7 +118,7 @@ window.RASH_DATA.push(
       'Stop every possible culprit drug now. Early withdrawal improves survival.',
       'Manage like a burn: ABCDE, warm environment, IV access through unaffected skin, fluids, analgesia, handle the skin gently and leave blister roofs on. Avoid adhesive dressings and tape.',
       'Record the percentage of body surface with detached or detachable skin, and photograph.',
-      'Bloods: full blood count, urea and electrolytes, glucose, bicarbonate, liver function, CRP, clotting. Culture if febrile. SCORTEN uses age over 40, cancer, heart rate over 120, detachment over 10%, urea, glucose and bicarbonate.',
+      'Bloods: full blood count, urea and electrolytes, glucose, bicarbonate, liver function, CRP, clotting. Culture if febrile. SCORTEN uses age over 40, cancer, heart rate over 120, detachment over 10%, urea, glucose and bicarbonate. It was developed in adults. The British Association of Dermatologists also has a 2019 guideline for children and young people.',
       'Same-day dermatology and ophthalmology review. Involve critical care early. Do not start systemic steroids or other immune treatment in the ED without specialist advice.'
     ],
     disposition: 'Admit all. The British Association of Dermatologists guidelines advise care by a specialist multidisciplinary team, in a burns centre or ICU when skin loss is extensive. Follow your regional pathway for transfer.',
@@ -201,9 +204,11 @@ window.RASH_DATA.push(
     level: 'emergency',
     ages: ['child', 'adult'],
     patterns: ['blister', 'redall', 'fever'],
-    image: 'images/ssss.jpg',
-    credit: 'OpenStax Microbiology, CC BY 4.0, via Wikimedia Commons',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:OSC_Microbio_21_02_SSSS.jpg',
+    image: 'images/dermnet-ssss.jpg',
+    whole: true,
+    credit: '© Te Whatu Ora via DermNet, CC BY-NC-ND 4.0, shown unchanged',
+    creditUrl: 'https://dermnetnz.org/topics/staphylococcal-scalded-skin-syndrome',
+    photoNote: 'red skin that wrinkles and peels in thin sheets',
     oneLine: 'A young child with tender red skin that blisters and peels in sheets, with the mouth spared.',
     recognise: [
       'Mostly children under 5, especially neonates. Rare in adults, where it suggests kidney failure or immunosuppression and carries a high mortality.',
@@ -286,7 +291,7 @@ window.RASH_DATA.push(
       'Treatment is IV immunoglobulin with aspirin, started by the paediatric team. Echocardiography is arranged for every child.'
     ],
     disposition: 'Admit all suspected cases.',
-    pitfalls: ['Waiting for every classical feature before referring. Incomplete Kawasaki disease is common, above all in infants.'],
+    pitfalls: ['Waiting for every classical feature before referring. Incomplete Kawasaki disease is common, above all in infants.', 'Do not wait for day 5 if the features are typical. Refer when you suspect it. Redness at the BCG scar is a useful clue.'],
     sources: [
       { label: 'NICE NG143: Fever in under 5s (Kawasaki disease)', url: 'https://www.nice.org.uk/guidance/ng143/chapter/Recommendations' },
       { label: 'PCDS: Kawasaki disease (photos)', url: 'https://www.pcds.org.uk/clinical-guidance/kawasaki-disease' },
@@ -376,6 +381,7 @@ window.RASH_DATA.push(
       'Triggers: stopping oral steroids or very potent topical steroids in someone with psoriasis, pregnancy, and drugs such as lithium.',
       'Acute generalised exanthematous pustulosis (AGEP): a similar picture that starts within days of a drug, most often an antibiotic, and settles once the drug is stopped.'
     ],
+    darkSkin: 'Background redness may look violet or dark brown. The pinhead pus spots and later scale are easier to see than the colour.',
     mimics: ['Bacterial folliculitis', 'Candida', 'Eczema herpeticum', 'DRESS', 'SJS/TEN'],
     actions: [
       'Treat as skin failure: observations, fluids, warmth, emollient.',
@@ -407,15 +413,18 @@ window.RASH_DATA.push(
       'The mother often has no history of genital herpes. A cold sore in someone who kissed the baby is another source.',
       'Also worrying: fragile blisters with crusts or peeling (bullous impetigo or SSSS), and petechiae or purpura.',
       'Usually harmless: toxic erythema of the newborn. It appears in the first few days of life, up to 2 weeks, as blotchy red patches with small bumps and pustules that move around within a day. It spares the palms and soles and the baby is completely well.',
-      'Also harmless: milia (tiny white bumps) and heat rash.'
+      'Also harmless: milia (tiny white bumps) and heat rash.',
+      'Also harmless: transient neonatal pustular melanosis, seen mostly in babies with black or brown skin. Fragile pus spots without redness are present at birth and wipe off to leave small brown marks with a rim of scale. The baby is well.'
     ],
     darkSkin: 'The red flare of toxic erythema is hard to see on darker skin, so only the bumps or pustules may be visible. Judge by how well the baby is.',
     actions: [
       'If herpes simplex is possible: urgent paediatric review, a full septic screen, HSV PCR from a blister swab and blood, and IV aciclovir started without waiting for results, as your neonatal guideline sets out.',
       'Any fever in a baby under 3 months needs assessment under NICE NG143, whatever the rash looks like.',
-      'A well baby with typical toxic erythema needs reassurance only.'
+      'A well baby with typical toxic erythema needs reassurance only.',
+      'Neonatal herpes is a notifiable disease in England.'
     ],
     disposition: 'Admit any baby with suspected herpes simplex, staphylococcal blistering or fever.',
+    pitfalls: ['A well-looking baby with grouped blisters still needs the full herpes simplex work-up. Blisters or pus spots on the palms and soles: think of congenital syphilis and scabies, and discuss with paediatrics.'],
     sources: [
       { label: 'NHS: Neonatal herpes', url: 'https://www.nhs.uk/conditions/neonatal-herpes/' },
       { label: 'DermNet: Toxic erythema of the newborn (photos)', url: 'https://dermnetnz.org/topics/toxic-erythema-of-the-newborn' },

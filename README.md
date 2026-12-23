@@ -28,4 +28,4 @@ PCDS, DermNet, NICE (NG240, NG143, NG153, NG141, NG95, CG57 and others), UKHSA, 
 
 ## DermNet images
 
-Three photos (ringworm, non-specific viral rash, molluscum) are © DermNet and used under its image licence (CC BY-NC-ND 4.0) because this guide is non-commercial. They must stay unchanged with the watermark: do not crop, edit or recompress them, and keep `whole: true` on those cards so the page never crops them. Do not reuse them in anything commercial.
+Eight photos (ringworm, non-specific viral rash, molluscum, chickenpox, scalded skin, slapped cheek, guttate psoriasis, bullous pemphigoid) are © DermNet or its contributors and used under its image licence (CC BY-NC-ND 4.0) because this guide is non-commercial. They must stay unchanged with the watermark: do not crop, edit or recompress them, and keep `whole: true` on those cards so the page never crops them. Do not reuse them in anything commercial.

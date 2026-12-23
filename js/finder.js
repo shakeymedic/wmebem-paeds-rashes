@@ -28,7 +28,8 @@ window.RASH_REDFLAGS = [
   'A hot, red area with severe pain, a dusky colour or rapid spread',
   'Swelling of the tongue or throat, voice change, wheeze or faintness',
   'Fever for 5 days or more in a child',
-  'Any blistering rash, or fever, in a baby under 6 weeks',
+  'Fever (38°C or higher) in a baby under 3 months',
+  'Any blisters or pus spots in a baby under 6 weeks',
   'A weak immune system, pregnancy, or a new medicine in the last 8 weeks alongside any of the above'
 ];
 
@@ -46,13 +47,14 @@ window.RASH_FINDER = {
     q: 'Which of these fits best?',
     help: 'Start treatment and call for senior help while you work out the cause.',
     options: [
-      { label: 'Spots that do not fade when pressed', desc: 'Petechiae or purpura with fever or illness', art: 'nonblanch', likely: ['meningococcal'], dontMiss: ['toxic-shock', 'petechiae-well-child', 'bruising-safeguarding'] },
+      { label: 'Spots that do not fade when pressed', desc: 'Petechiae or purpura with fever or illness', art: 'nonblanch', likely: ['meningococcal'], dontMiss: ['toxic-shock', 'iga-vasculitis', 'vasculitis-adult', 'bruising-safeguarding'] },
+      { label: 'Fever and unwell with a blotchy rash that fades', desc: 'Sepsis can start with a rash that blanches, or with no rash', art: 'macpap', likely: ['meningococcal', 'toxic-shock'], dontMiss: ['measles', 'kawasaki', 'scarlet-fever', 'dress'] },
       { label: 'Painful skin, blisters or peeling', desc: 'Often with a sore mouth or sore eyes', art: 'blister', next: 'sickblister' },
-      { label: 'Red all over', desc: 'Most of the skin red, with or without scale or pus spots', art: 'redall', likely: ['erythroderma', 'toxic-shock', 'dress'], dontMiss: ['ssss', 'pustular', 'kawasaki'] },
+      { label: 'Red all over', desc: 'Most of the skin red, with or without scale or pus spots', art: 'redall', likely: ['erythroderma', 'toxic-shock', 'dress'], dontMiss: ['sjs-ten', 'ssss', 'pustular', 'kawasaki', 'scarlet-fever'] },
       { label: 'A hot, red, very painful area', desc: 'Pain out of proportion, dusky skin, fast spread', art: 'hot', likely: ['nec-fasc'], dontMiss: ['cellulitis', 'orbital'] },
       { label: 'Hives or swelling with breathing or circulation problems', desc: 'Sudden onset', art: 'wheal', likely: ['anaphylaxis'], dontMiss: ['angioedema'] },
-      { label: 'Child with fever for 5 days or more', desc: 'Red eyes, red lips or tongue, red hands and feet', img: 'images/kawasaki-strawberry-tongue.jpg', likely: ['kawasaki'], dontMiss: ['measles', 'scarlet-fever', 'toxic-shock'] },
-      { label: 'Baby under 6 weeks', desc: 'Blisters, pus spots or fever', art: 'vesicle', likely: ['newborn'], dontMiss: ['ssss', 'meningococcal'] },
+      { label: 'Child with fever for 5 days or more', desc: 'Red eyes, red lips or tongue, red hands and feet', img: 'images/kawasaki-strawberry-tongue.jpg', likely: ['kawasaki'], dontMiss: ['measles', 'scarlet-fever', 'toxic-shock', 'meningococcal', 'sjs-ten'] },
+      { label: 'Baby under 3 months with fever, or under 6 weeks with blisters or pus spots', desc: 'Needs paediatric assessment today', art: 'vesicle', likely: ['newborn'], dontMiss: ['ssss', 'meningococcal'] },
       { label: 'Fever and rash weeks after a new medicine', desc: 'Swollen face, swollen glands', art: 'drug', likely: ['dress'], dontMiss: ['sjs-ten', 'pustular'] },
       { label: 'Small punched-out sores on eczema', desc: 'Painful, spreading over days', img: 'images/eczema-herpeticum.jpg', likely: ['eczema-herpeticum'], dontMiss: ['chickenpox', 'impetigo'] }
     ]
@@ -61,7 +63,7 @@ window.RASH_FINDER = {
     q: 'Painful skin, blisters or peeling: which fits best?',
     options: [
       { label: 'Sore mouth, eyes or genitals, and a medicine started in the last 2 months', desc: 'Any age', img: 'images/sjs-mucosal.jpg', likely: ['sjs-ten'], dontMiss: ['dress', 'erythema-multiforme'] },
-      { label: 'Young child, tender red skin, inside of the mouth normal', desc: 'Peeling in the skin folds and around the mouth', img: 'images/ssss.jpg', likely: ['ssss'], dontMiss: ['sjs-ten', 'toxic-shock', 'bruising-safeguarding'] },
+      { label: 'Young child, tender red skin, inside of the mouth normal', desc: 'Peeling in the skin folds and around the mouth', img: 'images/dermnet-ssss.jpg', likely: ['ssss'], dontMiss: ['sjs-ten', 'toxic-shock', 'bruising-safeguarding'] },
       { label: 'Blisters over a hot, swollen, very painful area', desc: 'Unwell, fast spread', art: 'hot', likely: ['nec-fasc'], dontMiss: ['cellulitis'] },
       { label: 'Sheets of tiny pus spots on red skin', desc: 'Fever, sore skin', art: 'pustule', likely: ['pustular'], dontMiss: ['dress', 'sjs-ten'] },
       { label: 'Older adult with many tense blisters', desc: 'Itchy for weeks, otherwise fairly well', art: 'blister', likely: ['blistering-adult'], dontMiss: ['sjs-ten'] }
@@ -79,10 +81,11 @@ window.RASH_FINDER = {
     q: 'Spots that do not fade: which fits best?',
     help: 'If there is fever, or the patient is unwell, treat as meningococcal disease until proven otherwise.',
     options: [
-      { label: 'Fever or unwell, any age', desc: 'Or spots larger than 2 mm, or spreading', img: 'images/meningococcal-septicaemia.jpg', likely: ['meningococcal'], dontMiss: ['toxic-shock'] },
+      { label: 'Fever or unwell, any age', desc: 'Or spots larger than 2 mm, or spreading', img: 'images/meningococcal-septicaemia.jpg', likely: ['meningococcal'], dontMiss: ['toxic-shock', 'petechiae-well-child'] },
       { label: 'Well child, flat pinpoint spots', desc: 'Sometimes easy bruising or nosebleeds', art: 'nonblanch', likely: ['petechiae-well-child'], dontMiss: ['meningococcal', 'bruising-safeguarding'] },
       { label: 'Child with raised purple spots on the legs and bottom', desc: 'With joint or tummy pain', img: 'images/hsp.jpg', likely: ['iga-vasculitis'], dontMiss: ['meningococcal', 'petechiae-well-child'] },
       { label: 'Adult with raised purple spots on the lower legs', desc: 'Crops over days', art: 'purpura', likely: ['vasculitis-adult'], dontMiss: ['meningococcal', 'iga-vasculitis'] },
+      { label: 'Adult with flat pinpoint spots or easy bruising', desc: 'Check a full blood count, film and clotting today', art: 'nonblanch', likely: ['vasculitis-adult'], dontMiss: ['meningococcal', 'bruising-safeguarding'] },
       { label: 'Bruises or marks in a pattern, or in a baby who is not mobile', desc: 'Or a story that does not fit', art: 'bruise', likely: ['bruising-safeguarding'], dontMiss: ['petechiae-well-child'] }
     ]
   },
@@ -99,7 +102,7 @@ window.RASH_FINDER = {
       { label: 'Dry or scaly patches', desc: 'Flaky, rough', art: 'scaly', next: 'sc' },
       { label: 'Rings or targets', desc: 'Circles, bull\'s-eyes', art: 'ring', next: 'rg' },
       { label: 'Firm bumps or lumps', desc: 'Solid to the touch', art: 'lumps', next: 'lu' },
-      { label: 'Red all over', desc: 'Most of the skin', art: 'redall', likely: ['erythroderma', 'scarlet-fever', 'drug-rash'], dontMiss: ['toxic-shock', 'dress', 'ssss', 'kawasaki', 'pustular'] }
+      { label: 'Red all over', desc: 'Most of the skin', art: 'redall', likely: ['erythroderma', 'scarlet-fever', 'drug-rash'], dontMiss: ['sjs-ten', 'toxic-shock', 'dress', 'ssss', 'kawasaki', 'pustular'] }
     ]
   },
   mp: {
@@ -108,7 +111,7 @@ window.RASH_FINDER = {
       { label: 'Cough or cold, mild fever, child is well', desc: 'Pink spots mainly on the trunk', art: 'macpap', likely: ['viral-exanthem'], dontMiss: ['meningococcal', 'kawasaki', 'measles'] },
       { label: 'Cough, runny nose, red eyes, looks ill', desc: 'Rash began on the face and spread down', art: 'measles', likely: ['measles'], dontMiss: ['kawasaki'] },
       { label: 'Sore throat, rash feels like sandpaper', desc: 'Flushed cheeks, red tongue', img: 'images/scarlet-fever.jpg', likely: ['scarlet-fever'], dontMiss: ['kawasaki', 'toxic-shock'] },
-      { label: 'Bright red cheeks, lacy rash on the limbs', desc: 'Child otherwise well', img: 'images/slapped-cheek.jpg', likely: ['slapped-cheek'], dontMiss: [] },
+      { label: 'Bright red cheeks, lacy rash on the limbs', desc: 'Child otherwise well', img: 'images/dermnet-slapped-cheek.jpg', likely: ['slapped-cheek'], dontMiss: [] },
       { label: 'Toddler: rash came out as a 3-day fever settled', desc: 'Mostly on the trunk', art: 'macpap', likely: ['roseola'], dontMiss: ['measles', 'kawasaki'] },
       { label: 'Fever for 5 days or more', desc: 'Red eyes, lips, hands or feet', img: 'images/kawasaki-strawberry-tongue.jpg', likely: ['kawasaki'], dontMiss: ['measles', 'scarlet-fever'] },
       { label: 'New medicine in the last 2 weeks, itchy, patient well', desc: 'Measles-like rash from the trunk outwards', art: 'drug', likely: ['drug-rash'], dontMiss: ['dress', 'sjs-ten'] },
@@ -120,7 +123,7 @@ window.RASH_FINDER = {
   ves: {
     q: 'Small blisters or crusts: which fits best?',
     options: [
-      { label: 'Itchy crops on the trunk, spots at different stages', desc: 'Red spots, blisters and scabs together', img: 'images/chickenpox.jpg', likely: ['chickenpox'], dontMiss: ['eczema-herpeticum', 'mpox'] },
+      { label: 'Itchy crops on the trunk, spots at different stages', desc: 'Red spots, blisters and scabs together', img: 'images/dermnet-chickenpox.jpg', likely: ['chickenpox'], dontMiss: ['eczema-herpeticum', 'mpox'] },
       { label: 'A band on one side of the body, burning pain', desc: 'Stops at the midline', art: 'band', likely: ['shingles'], dontMiss: ['herpes-simplex'] },
       { label: 'Mouth ulcers with spots on the hands, feet or bottom', desc: 'Young child', img: 'images/hand-foot-mouth.jpg', likely: ['hfmd'], dontMiss: ['herpes-simplex', 'eczema-herpeticum'] },
       { label: 'On eczema: painful, punched-out, all the same size', desc: 'Getting worse quickly', img: 'images/eczema-herpeticum.jpg', likely: ['eczema-herpeticum'], dontMiss: ['impetigo'] },
@@ -136,7 +139,7 @@ window.RASH_FINDER = {
     help: 'Skin pain, a sore mouth or sore eyes, or fever with blistering is an emergency.',
     options: [
       { label: 'Skin hurts, mouth or eyes sore, new medicine', desc: 'Dusky red patches that blister and peel', img: 'images/sjs-mucosal.jpg', likely: ['sjs-ten'], dontMiss: ['dress', 'erythema-multiforme'] },
-      { label: 'Young child, tender red skin that wrinkles and peels', desc: 'Inside of the mouth normal', img: 'images/ssss.jpg', likely: ['ssss'], dontMiss: ['sjs-ten', 'bruising-safeguarding'] },
+      { label: 'Young child, tender red skin that wrinkles and peels', desc: 'Inside of the mouth normal', img: 'images/dermnet-ssss.jpg', likely: ['ssss'], dontMiss: ['sjs-ten', 'bruising-safeguarding'] },
       { label: 'Older adult, tense itchy blisters, otherwise well', desc: 'Often after weeks of itch', art: 'blister', likely: ['blistering-adult'], dontMiss: ['sjs-ten', 'cellulitis'] },
       { label: 'A few floppy blisters with thin brown crusts', desc: 'Child, skin folds or trunk, well', img: 'images/impetigo.jpg', likely: ['impetigo'], dontMiss: ['ssss', 'bruising-safeguarding'] },
       { label: 'Blisters on a hot, swollen, painful limb', desc: 'Fever', art: 'hot', likely: ['cellulitis'], dontMiss: ['nec-fasc'] },
@@ -201,7 +204,7 @@ window.RASH_FINDER = {
       { label: 'A ring with a scaly, raised edge', desc: 'Itchy', art: 'ring', likely: ['tinea'], dontMiss: ['pityriasis-rosea'] },
       { label: 'Raised itchy rings that change shape within hours', desc: 'Come and go', img: 'images/urticaria.jpg', likely: ['urticaria'], dontMiss: ['anaphylaxis', 'erythema-multiforme'] },
       { label: 'A round dusky patch that returns in the same place', desc: 'After a medicine, such as a painkiller', art: 'ring', likely: ['drug-rash'], dontMiss: ['erythema-multiforme'] },
-      { label: 'Lacy, net-like pattern on the limbs of a child', desc: 'After red cheeks', img: 'images/slapped-cheek.jpg', likely: ['slapped-cheek'], dontMiss: [] }
+      { label: 'Lacy, net-like pattern on the limbs of a child', desc: 'After red cheeks', img: 'images/dermnet-slapped-cheek.jpg', likely: ['slapped-cheek'], dontMiss: [] }
     ]
   },
   lu: {
@@ -231,7 +234,7 @@ window.RASH_TERMS = [
   ['Purpura', 'Non-blanching spots over 2 mm. Palpable purpura is raised and suggests vasculitis.'],
   ['Ecchymosis', 'Bruise: a larger area of bleeding into the skin.'],
   ['Erosion', 'Loss of the surface layer only. Moist, heals without a scar.'],
-  ['Ulcer', 'Loss of the full thickness of the skin surface. Heals with a scar.'],
+  ['Ulcer', 'Loss of the surface layer and at least part of the deeper layer of the skin. Heals with a scar.'],
   ['Crust', 'Dried serum, blood or pus. Golden crust suggests impetigo.'],
   ['Scale', 'Flakes of the outer skin layer.'],
   ['Excoriation', 'Scratch mark.'],

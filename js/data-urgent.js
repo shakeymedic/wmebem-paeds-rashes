@@ -29,6 +29,7 @@ window.RASH_DATA.push(
       'Abnormal white cells, anaemia or blasts on the film: same-day paediatric referral.'
     ],
     disposition: 'Discharge only a well child with normal observations, a rash that has not progressed and reassuring bloods, after senior review and with clear written advice to return.',
+    advice: ['With low platelets: come back at once after a head injury, or with a headache, vomiting or drowsiness.'],
     sources: [
       { label: 'NICE NG240: Meningitis and meningococcal disease', url: 'https://www.nice.org.uk/guidance/ng240/chapter/Recommendations' },
       { label: 'Royal Children\'s Hospital Melbourne: Petechiae and purpura', url: 'https://www.rch.org.au/clinicalguide/guideline_index/Petechiae_and_purpura/' },
@@ -53,7 +54,8 @@ window.RASH_DATA.push(
       'Bruises away from bony prominences: ears, cheeks, neck, trunk, buttocks, upper arms, inner thighs, genitals. Bruises in clusters, or carrying the imprint of a hand, belt, cord or other object.',
       'Petechiae on the face or neck or in the eyes without a medical cause. Human bite marks. Grip marks on the upper arms. Marks from ties at the wrists or ankles.',
       'Burns in the shape of an object, cigarette burns (deep, circular, about 8 to 10 mm), and scalds with a sharp tide line and no splash marks.',
-      'A story that changes, does not fit the child\'s development, or a delay in seeking help. Adults: think of domestic abuse and of abuse of older or dependent people.'
+      'A story that changes, does not fit the child\'s development, or a delay in seeking help. Adults: think of domestic abuse and of abuse of older or dependent people.',
+      'Cuts, scratches or picked skin from self-harm. NICE CG89 says to consider maltreatment when a child or young person self-harms. Arrange a psychosocial assessment under your local pathway.'
     ],
     darkSkin: 'Bruises are harder to see on dark skin. Feel for swelling and tenderness, and use good light.',
     mimics: ['Congenital dermal melanocytosis (blue-grey patches present from birth, often on the lower back and buttocks, unchanged over days)', 'ITP, leukaemia, clotting disorders', 'IgA vasculitis', 'Impetigo mistaken for cigarette burns', 'Cultural practices such as coining and cupping', 'Plant sap burns (phytophotodermatitis)'],
@@ -61,13 +63,18 @@ window.RASH_DATA.push(
       'Examine the whole child, undressed in stages. Record every mark on a body map with its size, colour and site. Do not try to age bruises by colour.',
       'Follow your trust safeguarding procedure. Discuss with a senior ED doctor and the paediatric team on the day.',
       'Blood count, film and clotting where bruising is unexplained. The paediatric team decides on further tests such as a skeletal survey.',
-      'Write down the explanation given, word for word, and who gave it. Arrange medical photography where available.'
+      'Write down the explanation given, word for word, and who gave it. Arrange medical photography where available.',
+      'Any bruise in a baby who is not yet moving independently: same-day senior paediatric assessment and a referral to children\'s social care under your local protocol, whatever the explanation. Do not discharge from the ED before that plan is made.',
+      'Tell the named safeguarding nurse or doctor. Refer to children\'s social care, and call the police if anyone is in immediate danger. Ask whether the child has a child protection plan and whether other children live at home.',
+      'Adults: see the patient alone, ask about domestic abuse, and follow your adult safeguarding and domestic abuse procedures. Ask about children in the household. Petechiae or bruising of the face or neck should prompt a question about strangulation.'
     ],
     disposition: 'Do not discharge a child in whom you suspect inflicted injury without a paediatric and safeguarding plan.',
     sources: [
       { label: 'RCPCH Child Protection Evidence: Bruising', url: 'https://www.rcpch.ac.uk/resources/child-protection-evidence-bruising' },
       { label: 'PCDS: Child abuse and domestic violence, cutaneous features', url: 'https://www.pcds.org.uk/clinical-guidance/child-abuse-and-domestic-violence-cutaneous-features' },
-      { label: 'Royal Children\'s Hospital Melbourne: Petechiae and purpura', url: 'https://www.rch.org.au/clinicalguide/guideline_index/Petechiae_and_purpura/' }
+      { label: 'Royal Children\'s Hospital Melbourne: Petechiae and purpura', url: 'https://www.rch.org.au/clinicalguide/guideline_index/Petechiae_and_purpura/' },
+      { label: 'NICE CG89: Child maltreatment, when to suspect maltreatment in under 18s', url: 'https://www.nice.org.uk/guidance/cg89/chapter/Recommendations' },
+      { label: 'NICE NG76: Child abuse and neglect', url: 'https://www.nice.org.uk/guidance/ng76/chapter/Recommendations' }
     ],
     note: 'The RCPCH page is linked for further reading and was not read line by line for this card. The list of signs comes from the PCDS chapter and general safeguarding teaching.'
   },
@@ -130,6 +137,7 @@ window.RASH_DATA.push(
       'Unwell, rapidly progressive, ulcerating or with organ involvement: discuss the same day with the medical team. Kidney involvement goes to nephrology; skin-only disease goes to dermatology.'
     ],
     disposition: 'Well, skin-only, normal urine and bloods: home with rest and leg elevation and an urgent dermatology or GP review for the fuller work-up. Skin-limited disease usually settles in weeks to months.',
+    pitfalls: ['Flat pinpoint spots or easy bruising in an adult are not vasculitis until the platelets are known. Check a full blood count, film and clotting the same day and discuss low platelets or an abnormal film with haematology.'],
     sources: [
       { label: 'PCDS: Vasculitis (photos)', url: 'https://www.pcds.org.uk/clinical-guidance/vasculitis-and-capillaritis' },
       { label: 'DermNet: Cutaneous small vessel vasculitis (photos)', url: 'https://dermnetnz.org/topics/cutaneous-small-vessel-vasculitis' }
@@ -143,20 +151,20 @@ window.RASH_DATA.push(
     ages: ['child', 'adult'],
     patterns: ['macpap', 'fever', 'mucosa'],
     image: 'images/measles.jpg',
-    credit: 'CDC/NIP/Barbara Rice, Public domain, via Wikimedia Commons',
+    credit: 'CDC/NIP/Barbara Rice, Public domain, cropped, via Wikimedia Commons',
     creditUrl: 'https://commons.wikimedia.org/wiki/File:RougeoleDP.jpg',
     oneLine: 'Fever, cough, runny nose and red eyes, then a rash from the face downwards. Isolate at the front door.',
     recognise: [
       'Two to four days of fever, cough, runny nose and red watery eyes. The patient looks ill.',
       'Koplik spots: small white spots inside the cheeks, a day or two before the rash and for a day or two after.',
       'A red blotchy rash starts on the face and behind the ears, then spreads to the trunk and limbs over days, and may merge.',
-      'Ask about MMR doses, travel and contact with a case. Incubation is 7 to 18 days.',
+      'Ask about MMR doses, travel and contact with a case. Incubation is usually 10 to 12 days (range 7 to 21).',
       'Infectious from about 4 days before the rash until 4 days after it appears.'
     ],
     darkSkin: 'The rash may look brown or purplish, or be hard to see. Feel for the slightly raised texture and rely on the cough, red eyes and Koplik spots.',
     mimics: ['Kawasaki disease', 'Scarlet fever', 'Drug rash', 'Roseola', 'Rubella, parvovirus', 'Glandular fever with amoxicillin rash'],
     actions: [
-      'Isolate straight away in a side room, ideally away from the waiting room, and follow your infection control policy.',
+      'Isolate straight away in a side room, ideally away from the waiting room, and follow your infection control policy. Staff seeing the patient should be immune and wear a fit-tested FFP3 respirator (NHS England measles guidance).',
       'Measles is notifiable. Phone the local health protection team on clinical suspicion. They advise on testing and on protecting contacts.',
       'Make a list of vulnerable contacts in the department: pregnant women, babies under 1 year and immunosuppressed people may need urgent prophylaxis.',
       'Look for complications: pneumonia, otitis media, diarrhoea and dehydration, seizures, encephalitis.'
@@ -167,7 +175,8 @@ window.RASH_DATA.push(
       { label: 'UKHSA: National measles guidelines', url: 'https://www.gov.uk/government/publications/national-measles-guidelines' },
       { label: 'NHS: Measles', url: 'https://www.nhs.uk/conditions/measles/' },
       { label: 'PCDS: Viral exanthems (photos)', url: 'https://www.pcds.org.uk/clinical-guidance/viral-exanthems' },
-      { label: 'DermNet: Measles (photos)', url: 'https://dermnetnz.org/topics/measles' }
+      { label: 'DermNet: Measles (photos)', url: 'https://dermnetnz.org/topics/measles' },
+      { label: 'NHS England: Infection prevention and control for measles in healthcare settings', url: 'https://www.england.nhs.uk/long-read/guidance-for-risk-assessment-and-infection-prevention-and-control-measures-for-measles-in-healthcare-settings/' }
     ]
   },
   {
@@ -177,10 +186,11 @@ window.RASH_DATA.push(
     level: 'urgent',
     ages: ['adult'],
     patterns: ['blister', 'itchy', 'mucosa'],
-    image: 'images/bullous-pemphigoid.jpg',
-    credit: 'Ibrahim Husain Meraj, CC BY-SA 4.0, via Wikimedia Commons',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:Bullous_pemphigoid,_IMG_20250204_095614_01.jpg',
-    photoNote: 'bullous pemphigoid, with blisters and raw areas',
+    image: 'images/dermnet-bullous-pemphigoid.jpg',
+    whole: true,
+    credit: '© DermNet, CC BY-NC-ND 4.0, shown unchanged',
+    creditUrl: 'https://dermnetnz.org/topics/bullous-pemphigoid',
+    photoNote: 'bullous pemphigoid: tense blisters on itchy red patches',
     oneLine: 'Tense itchy blisters in the over-60s are usually pemphigoid. Painful mouth erosions with fragile blisters suggest pemphigus.',
     recognise: [
       'Bullous pemphigoid: mean age about 80. Itch for weeks, with fixed hive-like or eczema-like patches, then crops of large tense blisters on red or normal skin over the trunk, limbs and flexures. The patient is usually otherwise well. The mouth is rarely a problem.',
@@ -188,6 +198,7 @@ window.RASH_DATA.push(
       'Pemphigus vulgaris: younger adults too. Painful mouth erosions often come first, then flaccid blisters that break easily and leave raw areas. Nikolsky sign is positive.',
       'Red flags for something else: fever, skin pain, a new drug in the last 8 weeks, eye or genital erosions (think SJS/TEN).'
     ],
+    darkSkin: 'The hive-like patches before the blisters may look dark or violet. Blisters heal leaving dark or pale marks.',
     mimics: ['SJS/TEN', 'Bullous impetigo or cellulitis with blisters', 'Blisters of oedema or diabetes on the lower legs', 'Insect bite reactions', 'Friction or pressure blisters, burns', 'Shingles'],
     actions: [
       'Estimate how much skin is involved and look for infection and dehydration. Check glucose, full blood count, urea and electrolytes.',
@@ -220,6 +231,7 @@ window.RASH_DATA.push(
       'Hereditary angioedema: recurrent attacks from childhood or the teens, a family history, and attacks of abdominal pain that mimic a surgical abdomen. There are never wheals.',
       'With wheals or a clear allergic trigger, see Urticaria and Anaphylaxis.'
     ],
+    darkSkin: 'Swelling shows without redness. Compare with a recent photo of the patient.',
     actions: [
       'Airway first. Voice change, stridor, drooling or tongue and floor-of-mouth swelling need senior anaesthetic and ENT help early.',
       'If you cannot tell it from anaphylaxis, give IM adrenaline as for anaphylaxis.',
@@ -245,6 +257,7 @@ window.RASH_DATA.push(
     image: 'images/shingles.jpg',
     credit: 'Clara Heinrich, CC BY-SA 4.0, via Wikimedia Commons',
     creditUrl: 'https://commons.wikimedia.org/wiki/File:Herpes_Zoster_Front_photo_-_Day_5.jpg',
+    photoNote: 'early shingles, before the blisters form',
     oneLine: 'Painful grouped blisters in one dermatome that stop at the midline. The eye and ear forms are urgent.',
     recognise: [
       'Burning or stabbing pain in one dermatome for a few days, then red patches and grouped blisters in a band on one side that crust over 7 to 10 days.',
@@ -289,7 +302,7 @@ window.RASH_DATA.push(
     oneLine: 'One-sided, hot, tender, spreading redness. If both legs are red, it is probably not cellulitis.',
     recognise: [
       'Acute redness, warmth, swelling and tenderness, nearly always on one side. Legs first, then the face. Fever and malaise are variable.',
-      'Erysipelas is more superficial with a raised, sharply defined edge, and is typical on the face.',
+      'Erysipelas is more superficial with a raised, sharply defined edge, and is seen on the leg or the face.',
       'Blistering, bleeding into the skin and a red streak running up the limb (lymphangitis) suggest streptococcal infection.',
       'Look for the way in: athlete\'s foot between the toes, ulcers, eczema, wounds, bites.'
     ],
@@ -303,7 +316,7 @@ window.RASH_DATA.push(
     actions: [
       'Draw around the edge with a single-use skin marker and write the date and time (NICE NG141).',
       'Swab only if the skin is broken. Bloods and cultures if systemically unwell.',
-      'First-line antibiotic (NICE NG141): flucloxacillin for 5 to 7 days. Adults 500 mg to 1 g four times a day by mouth, or 1 to 2 g four times a day IV if severe. Children by mouth (BNFC): 1 month to 1 year 62.5 to 125 mg, 2 to 9 years 125 to 250 mg, 10 to 17 years 250 to 500 mg, each four times a day for 5 to 7 days then review; IV 12.5 to 25 mg/kg every 6 hours (maximum 1 g a dose). Penicillin allergy: clarithromycin, or doxycycline in adults. Near the eyes or nose: co-amoxiclav. Check your local formulary.',
+      'First-line antibiotic (NICE NG141): flucloxacillin for 5 to 7 days. Adults 500 mg to 1 g four times a day by mouth, or 1 to 2 g four times a day IV if severe. Children by mouth (BNFC): 1 month to 1 year 62.5 to 125 mg, 2 to 9 years 125 to 250 mg, 10 to 17 years 250 to 500 mg, each four times a day for 5 to 7 days then review; IV 12.5 to 25 mg/kg every 6 hours (maximum 1 g a dose). Penicillin allergy: clarithromycin, or doxycycline in adults who are not pregnant. In pregnancy NICE NG141 gives erythromycin. Near the eyes or nose: co-amoxiclav. Check your local formulary.',
       'Analgesia and elevation. Treat athlete\'s foot and dry skin to reduce recurrence.'
     ],
     disposition: 'Refer to hospital if there are signs of a more serious illness (sepsis, necrotising fasciitis, orbital cellulitis, septic arthritis, osteomyelitis). Consider admission or IV therapy if severely unwell, very young or frail, immunosuppressed, the infection is near the eyes or nose, there is lymphangitis, or it is spreading despite oral antibiotics.',
@@ -322,9 +335,11 @@ window.RASH_DATA.push(
     level: 'urgent',
     ages: ['child', 'adult'],
     patterns: ['vesicle', 'itchy', 'fever'],
-    image: 'images/chickenpox.jpg',
-    credit: 'Moheen Reeyad, CC BY-SA 4.0, via Wikimedia Commons',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:A_child_with_chickenpox_%2801%29.jpg',
+    image: 'images/dermnet-chickenpox.jpg',
+    whole: true,
+    credit: '© Raimo Suhonen via DermNet, CC BY-NC-ND 4.0, shown unchanged',
+    creditUrl: 'https://dermnetnz.org/topics/chickenpox',
+    photoNote: 'spots, blisters and crusts at different stages',
     oneLine: 'Itchy crops of spots, blisters and crusts all present together. Usually mild in children; dangerous in a few groups.',
     recognise: [
       'A day or two of cold-like symptoms and fever, then crops of red spots that become small blisters and crust. Lesions at different stages are present at once.',
@@ -342,7 +357,8 @@ window.RASH_DATA.push(
       'Adults and adolescents aged 13 or over with a normal immune system who are not pregnant: consider oral aciclovir 800 mg five times a day for 7 days if seen within 24 hours of the rash, particularly if the illness is severe or the risk of complications is raised, for example in smokers (NICE CKS).',
       'Newborn babies (first month), pregnant women and immunosuppressed patients with chickenpox: get immediate specialist advice. IV aciclovir doses are in the BNF and BNFC.',
       'Symptoms (NICE CKS): paracetamol for pain or fever, calamine lotion for itch, and chlorphenamine for itch from 1 year of age.',
-      'Pregnant, newborn or immunosuppressed contacts with no history of chickenpox need urgent advice about antiviral prophylaxis.'
+      'Pregnant or immunosuppressed contacts with no history of chickenpox or vaccination need urgent advice about post-exposure prophylaxis (UKHSA: oral antivirals taken from day 7 to day 14 after exposure). A baby whose mother develops chickenpox in the 7 days before or the 7 days after delivery needs immediate paediatric advice about immunoglobulin and IV aciclovir.',
+      'Chickenpox is a notifiable disease in England (routine notification, within 3 days).'
     ],
     disposition: 'Most children go home with fluids, paracetamol and itch relief. Admit newborn babies, immunosuppressed patients and anyone with complications. Discuss a pregnant woman with chickenpox with obstetrics and infection specialists.',
     advice: [
@@ -357,7 +373,8 @@ window.RASH_DATA.push(
       { label: 'PCDS: Viral exanthems (photos)', url: 'https://www.pcds.org.uk/clinical-guidance/viral-exanthems' },
       { label: 'UKHSA: Viral rash in pregnancy', url: 'https://www.gov.uk/government/publications/viral-rash-in-pregnancy' },
       { label: 'UKHSA: Exclusion periods', url: 'https://www.gov.uk/government/publications/health-protection-in-schools-and-other-childcare-facilities/public-health-exclusion-periods-in-children-and-young-peoples-settings' },
-      { label: 'DermNet: Chickenpox (photos)', url: 'https://dermnetnz.org/topics/chickenpox' }
+      { label: 'DermNet: Chickenpox (photos)', url: 'https://dermnetnz.org/topics/chickenpox' },
+      { label: 'UKHSA: Post-exposure prophylaxis for chickenpox and shingles', url: 'https://www.gov.uk/government/publications/post-exposure-prophylaxis-for-chickenpox-and-shingles' }
     ]
   },
   {
@@ -386,11 +403,13 @@ window.RASH_DATA.push(
       'An HIV test taken very early can be negative. Tell the patient to repeat it as the sexual health clinic advises.'
     ],
     disposition: 'Home with a confirmed sexual health appointment, unless unwell or there are neurological or eye symptoms.',
+    pitfalls: ['A sexually transmitted infection or a genital rash of this kind in anyone under 18 is a safeguarding matter. NICE CG89: suspect sexual abuse in a child under 13 unless there is clear evidence of infection from the mother at birth or from blood; consider it at 13 to 15. Follow your safeguarding procedure and discuss with paediatrics and the named safeguarding professional the same day.'],
     sources: [
       { label: 'PCDS: Syphilis (photos)', url: 'https://www.pcds.org.uk/clinical-guidance/syphilis' },
       { label: 'PCDS: HIV', url: 'https://www.pcds.org.uk/clinical-guidance/hiv' },
       { label: 'DermNet: Syphilis (photos)', url: 'https://dermnetnz.org/topics/syphilis' },
-      { label: 'DermNet: Skin conditions relating to HIV infection', url: 'https://dermnetnz.org/topics/skin-conditions-relating-to-hiv-infection' }
+      { label: 'DermNet: Skin conditions relating to HIV infection', url: 'https://dermnetnz.org/topics/skin-conditions-relating-to-hiv-infection' },
+      { label: 'NICE CG89: Child maltreatment, when to suspect maltreatment in under 18s', url: 'https://www.nice.org.uk/guidance/cg89/chapter/Recommendations' }
     ]
   },
   {
@@ -410,16 +429,20 @@ window.RASH_DATA.push(
       'Sites: face, palms, soles, hands and feet, mouth, and the genital and perianal skin. Rectal pain can be the main complaint.',
       'Ask about close or sexual contact with a case and about travel to affected countries.'
     ],
+    darkSkin: 'Spots may be skin-coloured or dark without a red rim. Feel for firm, deep-seated bumps.',
     mimics: ['Chickenpox', 'Herpes simplex', 'Syphilis', 'Molluscum', 'Hand, foot and mouth disease', 'Scabies with secondary infection'],
     actions: [
       'Isolate in a single room and use the protective equipment your infection control policy sets out.',
       'Phone infection specialists (infectious diseases, microbiology or virology) and the local health protection team. They advise on testing, clade risk and where the patient should be cared for.',
-      'Screen for other sexually transmitted infections when the pattern fits.'
+      'Screen for other sexually transmitted infections when the pattern fits.',
+      'Mpox is a notifiable disease: phone the health protection team.'
     ],
     disposition: 'As advised by the infection team. Many patients can isolate at home.',
+    pitfalls: ['A sexually transmitted infection or a genital rash of this kind in anyone under 18 is a safeguarding matter. NICE CG89: suspect sexual abuse in a child under 13 unless there is clear evidence of infection from the mother at birth or from blood; consider it at 13 to 15. Follow your safeguarding procedure and discuss with paediatrics and the named safeguarding professional the same day.'],
     sources: [
       { label: 'DermNet: Mpox (photos)', url: 'https://dermnetnz.org/topics/mpox' },
-      { label: 'UKHSA: Exclusion periods', url: 'https://www.gov.uk/government/publications/health-protection-in-schools-and-other-childcare-facilities/public-health-exclusion-periods-in-children-and-young-peoples-settings' }
+      { label: 'UKHSA: Exclusion periods', url: 'https://www.gov.uk/government/publications/health-protection-in-schools-and-other-childcare-facilities/public-health-exclusion-periods-in-children-and-young-peoples-settings' },
+      { label: 'NICE CG89: Child maltreatment, when to suspect maltreatment in under 18s', url: 'https://www.nice.org.uk/guidance/cg89/chapter/Recommendations' }
     ],
     note: 'UK mpox case definitions and isolation rules change often. Current UKHSA guidance was not read for this card; follow the advice of your infection team.'
   }

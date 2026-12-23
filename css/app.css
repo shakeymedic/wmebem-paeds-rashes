@@ -28,7 +28,8 @@ section { margin-bottom: 1.5rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--surface); padding: .5rem 1rem; z-index: 100; }
 .skip:focus { left: .5rem; top: .5rem; }
-:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+.dark :focus-visible { outline-color: #f59e0b; }
 .muted { color: var(--muted); }
 .small { font-size: .875rem; }
 
@@ -168,3 +169,5 @@ dialog[open] { display: flex; flex-direction: column; }
 /* Images whose licence forbids changes are shown whole, never cropped. */
 .option-pic img.whole, .tile-pic img.whole { object-fit: contain; }
 .fig img.whole { object-fit: contain; height: auto; max-height: none; }
+
+.search input::placeholder { color: var(--muted); opacity: 1; }

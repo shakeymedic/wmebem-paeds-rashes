@@ -26,11 +26,11 @@
   function ageLabel(r) { return r.ages.length === 2 ? 'Adults and children' : (r.ages[0] === 'child' ? 'Children' : 'Adults'); }
 
   function picture(r, cls) {
-    if (r.image) return '<img class="' + (cls || '') + (r.whole ? ' whole' : '') + '" src="' + esc(r.image) + '" alt="Photo: ' + esc(r.name) + '" loading="lazy">';
+    if (r.image) return '<img class="' + (cls || '') + (r.whole ? ' whole' : '') + '" src="' + esc(r.image) + '" alt="Example photo: ' + esc(r.photoNote || r.name) + '" loading="lazy">';
     return window.rashArt(r.patterns[0], 'Drawing: ' + (patternOf(r.patterns[0]) || {}).label);
   }
   function optionPicture(o) {
-    if (o.img) return '<img src="' + esc(o.img) + '" alt="" loading="lazy">';
+    if (o.img) return '<img' + (o.img.indexOf('dermnet-') > -1 ? ' class="whole"' : '') + ' src="' + esc(o.img) + '" alt="" loading="lazy">';
     return window.rashArt(o.art || 'macpap');
   }
 
@@ -50,7 +50,7 @@
       '<p>Before you name the rash, decide whether the patient is unwell. Any of these means senior review now:</p><ul class="flags">' + flags + '</ul>' +
       '<p><a class="btn btn-red" href="#/browse/level/emergency">See the rashes that need action now</a></p></section>' +
       '<section><h2>Find a rash</h2><div class="ways">' +
-      '<a class="way" href="#/find"><span class="way-pic">' + window.rashArt('blanch') + '</span><span class="way-name">Step by step</span><span class="way-text">Answer a few questions with example pictures to reach the most likely diagnosis.</span></a>' +
+      '<a class="way" href="#/find"><span class="way-pic">' + window.rashArt('blanch') + '</span><span class="way-name">Step by step</span><span class="way-text">Answer a few questions with example pictures to reach a shortlist of rashes to consider.</span></a>' +
       '<a class="way" href="#/browse"><span class="way-pic">' + window.rashArt('vesicle') + '</span><span class="way-name">By what it looks like</span><span class="way-text">Pick an appearance, an age group or a feature such as fever or itch.</span></a>' +
       '<a class="way" href="#/browse/search"><span class="way-pic">' + window.rashArt('ring') + '</span><span class="way-name">By name</span><span class="way-text">Search all ' + DATA.length + ' rashes, including other names and abbreviations.</span></a>' +
       '<a class="way" href="#/reference"><span class="way-pic">' + window.rashArt('scaly') + '</span><span class="way-name">Describe and refer</span><span class="way-text">The words to use, what to write, darker skin, and time off school.</span></a>' +
@@ -59,7 +59,7 @@
       '<li><strong>Is the patient sick?</strong> Observations, hydration, behaviour. Treat sepsis and anaphylaxis before naming the rash.</li>' +
       '<li><strong>Does it blanch?</strong> Non-blanching spots with fever are meningococcal disease until proven otherwise.</li>' +
       '<li><strong>Is the skin failing?</strong> Skin pain, blisters, peeling, or redness of nearly all the skin.</li>' +
-      '<li><strong>Are the mouth, eyes or genitals involved?</strong> Erosions point to SJS/TEN, Kawasaki disease, measles, herpes and hand, foot and mouth disease.</li>' +
+      '<li><strong>Are the mouth, eyes or genitals involved?</strong> Erosions point to SJS/TEN, herpes and hand, foot and mouth disease. Red eyes and lips without erosions point to Kawasaki disease and measles.</li>' +
       '<li><strong>What is the story?</strong> New medicines in the last 8 weeks, contacts, travel, immunisations, immune status, pregnancy, and who else is itching.</li>' +
       '</ol></section>';
   }
@@ -258,7 +258,7 @@
   }
   dialog.addEventListener('close', function () {
     document.title = 'Rashes in the ED: adults and children | EM Evidence';
-    if (location.hash.indexOf('#/rash/') === 0) location.hash = lastList;
+    if (location.hash.indexOf('#/rash/') === 0) { returning = true; location.hash = lastList; }
   });
   document.getElementById('card-close').addEventListener('click', closeCard);
   dialog.addEventListener('click', function (e) { if (e.target === dialog) closeCard(); });
@@ -270,6 +270,7 @@
     });
   }
   var rendered = '';
+  var returning = false;
   function route() {
     var parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     var top = parts[0] || 'home';
@@ -279,18 +280,21 @@
       return;
     }
     if (dialog.open) dialog.close();
+    /* Closing a card returns to the list already on screen: keep the reader's place. */
+    if (returning && (location.hash || '#/') === rendered) { returning = false; return; }
+    returning = false;
     lastList = location.hash || '#/';
     rendered = lastList;
     if (top === 'find') { setTab('find'); renderFind(parts.slice(1)); }
     else if (top === 'browse') {
-      if (parts[1] === 'level' && LEVELS[parts[2]]) { state.level = parts[2]; state.pattern = ''; state.q = ''; }
+      if (parts[1] === 'level' && LEVELS[parts[2]]) { state.level = parts[2]; state.pattern = ''; state.q = ''; state.age = 'all'; }
       if (parts[1] === 'pattern' && patternOf(parts[2])) { state.pattern = parts[2]; }
       setTab('browse'); renderBrowse(parts[1] === 'search');
     }
     else if (top === 'reference') { setTab('reference'); renderReference(); }
     else { setTab('home'); renderHome(); }
     window.scrollTo(0, 0);
-    document.getElementById('main').focus({ preventScroll: true });
+    if (!(top === 'browse' && parts[1] === 'search')) document.getElementById('main').focus({ preventScroll: true });
   }
   window.addEventListener('hashchange', route);
 
