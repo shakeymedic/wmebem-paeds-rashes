@@ -1,12 +1,13 @@
 /* Offline cache for Rashes in the ED. Change CACHE when any file below changes. */
-const CACHE = 'ed-rashes-v1';
+const CACHE = 'ed-rashes-v2';
 const FILES = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest',
   'js/theme-init.js', 'js/art.js', 'js/data-emergency.js', 'js/data-urgent.js', 'js/data-common.js', 'js/finder.js', 'js/app.js', 'sw-register.js',
   'images/emevidence-logo.png', 'icons/icon-192.png',
   'images/meningococcal-septicaemia.jpg', 'images/sjs-mucosal.jpg', 'images/eczema-herpeticum.jpg', 'images/kawasaki-strawberry-tongue.jpg',
   'images/ssss.jpg', 'images/scarlet-fever.jpg', 'images/hand-foot-mouth.jpg', 'images/slapped-cheek.jpg', 'images/chickenpox.jpg',
-  'images/hsp.jpg', 'images/urticaria.jpg', 'images/impetigo.jpg'
+  'images/hsp.jpg', 'images/urticaria.jpg', 'images/impetigo.jpg',
+  'images/measles.jpg', 'images/shingles.jpg', 'images/scabies-hand.jpg', 'images/erythema-migrans.jpg', 'images/cellulitis-leg.jpg', 'images/erythema-multiforme.jpg', 'images/pityriasis-rosea.jpg', 'images/tinea-corporis.jpg', 'images/erythema-nodosum.jpg', 'images/guttate-psoriasis.jpg', 'images/mpox-stages.jpg', 'images/herpes-labialis.jpg', 'images/angioedema-lips.jpg'
 ];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));

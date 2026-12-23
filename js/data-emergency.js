@@ -31,7 +31,7 @@ window.RASH_DATA.push(
     actions: [
       'Treat as sepsis in resus with senior help now. Use your sepsis pathway (NICE NG253 for 16 and over, NG254 for under 16s).',
       'Bloods before antibiotics if that causes no delay: blood culture, full blood count, CRP, lactate, clotting, glucose, and whole-blood PCR for meningococcus and pneumococcus.',
-      'Give IV ceftriaxone without delay (NICE NG240). Dose from the BNF or BNFC. In severe antibiotic allergy, get infection specialist advice; NICE says consider chloramphenicol.',
+      'Give IV ceftriaxone without delay (NICE NG240). BNF and BNFC dose for meningococcal disease: adults and children aged 12 to 17, 2 g every 12 hours or 4 g once daily; children aged 1 month to 11 years and under 50 kg, 100 mg/kg once daily (maximum 4 g; consider two divided doses if the daily total is over 2 g). Newborn babies have different doses: use the BNFC. In severe antibiotic allergy, get infection specialist advice; NICE says consider chloramphenicol.',
       'Treat shock with fluid boluses as set out in current Resuscitation Council UK and APLS guidance, and reassess after each one.',
       'Do not do a lumbar puncture if purpura is extensive or spreading, or if there is shock, a bleeding risk or signs of raised intracranial pressure.',
       'A normal CRP or white cell count does not rule out meningococcal disease.'
@@ -42,6 +42,8 @@ window.RASH_DATA.push(
       'Waiting for the rash to "declare itself" in a patient who already looks septic.'
     ],
     sources: [
+      { label: 'BNF: Ceftriaxone', url: 'https://bnf.nice.org.uk/drugs/ceftriaxone/' },
+      { label: 'BNFC: Ceftriaxone', url: 'https://bnfc.nice.org.uk/drugs/ceftriaxone/' },
       { label: 'NICE NG240: Meningitis (bacterial) and meningococcal disease (2024)', url: 'https://www.nice.org.uk/guidance/ng240/chapter/Recommendations' },
       { label: 'NICE NG143: Fever in under 5s', url: 'https://www.nice.org.uk/guidance/ng143/chapter/Recommendations' },
       { label: 'PCDS: Meningococcal septicaemia (photos)', url: 'https://www.pcds.org.uk/clinical-guidance/meningococcal-septicaemia' },

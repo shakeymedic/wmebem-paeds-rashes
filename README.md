@@ -17,10 +17,10 @@ After editing, bump `CACHE` in `sw.js` and `REVIEWED` in `js/app.js`.
 
 ## Pictures
 
-- Photos in `images/` are from Wikimedia Commons; credit and licence are shown under each photo and in the footer.
+- Photos in `images/` are from Wikimedia Commons; credit and licence are shown under each photo and in the footer. Thirteen were added in December 2026 as screen captures of the Commons 800 px previews, so they are resized, and the guttate psoriasis photo is cropped. CC BY-SA photos stay under that licence.
 - Pattern drawings (`js/art.js`) are our own work and show each pattern on lighter and darker skin.
 - PCDS and DermNet text and images are their owners' copyright. Content here is written in our own words and links to them; their images are not reused.
 
 ## Sources
 
-PCDS, DermNet, NICE (NG240, NG143, NG153, NG141, NG95, CG57 and others), UKHSA, NHS, Resuscitation Council UK. NICE CKS and the BNF could not be read when this was written (December 2026), so doses appear only where a readable guideline gives them.
+PCDS, DermNet, NICE (NG240, NG143, NG153, NG141, NG95, CG57 and others), UKHSA, NHS, Resuscitation Council UK. NICE CKS (shingles, chickenpox, scarlet fever, oral herpes simplex) and the BNF and BNFC (ceftriaxone, aciclovir, phenoxymethylpenicillin, flucloxacillin) were read on 23 December 2026. Doses appear only where one of these sources gives them.

@@ -130,6 +130,9 @@ window.RASH_DATA.push(
     level: 'urgent',
     ages: ['child', 'adult'],
     patterns: ['macpap', 'fever', 'mucosa'],
+    image: 'images/measles.jpg',
+    credit: 'CDC/NIP/Barbara Rice, Public domain, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:RougeoleDP.jpg',
     oneLine: 'Fever, cough, runny nose and red eyes, then a rash from the face downwards. Isolate at the front door.',
     recognise: [
       'Two to four days of fever, cough, runny nose and red watery eyes. The patient looks ill.',
@@ -191,6 +194,9 @@ window.RASH_DATA.push(
     level: 'urgent',
     ages: ['adult', 'child'],
     patterns: ['wheal', 'drug'],
+    image: 'images/angioedema-lips.jpg',
+    credit: 'James Heilman, MD, CC BY-SA 3.0, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:AngioedemaFra.JPG',
     oneLine: 'Swelling of the lips, tongue or throat with no hives. Often bradykinin-driven, so it may not respond to anaphylaxis drugs.',
     recognise: [
       'Deep, non-itchy swelling of the lips, tongue, uvula, eyelids, larynx, hands, feet or genitals. It lasts longer than a wheal, often 1 to 3 days.',
@@ -220,6 +226,9 @@ window.RASH_DATA.push(
     level: 'urgent',
     ages: ['adult', 'child'],
     patterns: ['vesicle', 'hot'],
+    image: 'images/shingles.jpg',
+    credit: 'Clara Heinrich, CC BY-SA 4.0, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Herpes_Zoster_Front_photo_-_Day_5.jpg',
     oneLine: 'Painful grouped blisters in one dermatome that stop at the midline. The eye and ear forms are urgent.',
     recognise: [
       'Burning or stabbing pain in one dermatome for a few days, then red patches and grouped blisters in a band on one side that crust over 7 to 10 days.',
@@ -230,24 +239,26 @@ window.RASH_DATA.push(
     darkSkin: 'The red base may not be obvious. The grouped blisters in a band, the pain and later dark marks are the clues.',
     mimics: ['Herpes simplex (recurs at the same site)', 'Cellulitis or contact dermatitis', 'Before the rash: cardiac, pleuritic, biliary or renal pain'],
     actions: [
-      'Oral antiviral within 72 hours of the rash for adults who qualify under UK primary care guidance: aged over 50, immunosuppressed, rash outside the trunk, or moderate to severe pain or rash. PCDS gives aciclovir 800 mg five times a day for 7 days. Check the BNF, especially in kidney disease.',
+      'NICE CKS: admit or get immediate specialist advice for suspected meningitis, encephalitis or myelitis; eye involvement; shingles of the head and neck, especially in older people; haemorrhagic or necrotic lesions; more than one dermatome or lesions scattered beyond it; mucosal involvement; severe immunosuppression; or any immunosuppressed child.',
+      'Everyone else (NICE CKS): offer oral aciclovir, valaciclovir or famciclovir within 72 hours of the rash to people aged 50 or over, immunosuppressed people, those with a rash outside the trunk, moderate or severe pain or rash, or a predisposing skin condition. Consider it for other adults under 50. Treatment can be started up to one week after the rash in those at higher risk. Aciclovir is 800 mg five times a day for 7 days; check the BNF in kidney disease.',
+      'Antivirals are not recommended for children with a normal immune system (NICE CKS). In pregnancy or breastfeeding, take specialist advice before prescribing.',
       'Any eye involvement: start the antiviral at once whatever the age. A red eye or any visual symptom needs urgent ophthalmology review.',
       'Ramsay Hunt syndrome: start the antiviral and phone ENT the same day.',
       'Immunosuppressed, disseminated or unwell patients: discuss IV aciclovir and admission.',
-      'Treat the pain properly and warn about pain that persists afterwards.'
+      'Pain in adults (NICE CKS): paracetamol or an NSAID, with or without codeine. For moderate to severe pain the options are amitriptyline, duloxetine, gabapentin or pregabalin. In children use paracetamol and avoid NSAIDs. Warn about pain that persists afterwards.'
     ],
     disposition: 'Most go home.',
     advice: [
       'The blisters can give chickenpox to people who have never had it. Keep the rash covered and avoid pregnant women, newborn babies and people with weak immune systems until it has crusted.',
-      'Children and staff may attend school or work if the rash can be covered.'
+      'Stay off work, school or nursery only if the rash is weeping and cannot be covered (NICE CKS).'
     ],
     sources: [
+      { label: 'NICE CKS: Shingles (revised January 2026)', url: 'https://cks.nice.org.uk/topics/shingles/' },
       { label: 'PCDS: Herpes zoster (photos)', url: 'https://www.pcds.org.uk/clinical-guidance/herpes-zoster' },
       { label: 'NHS: Shingles', url: 'https://www.nhs.uk/conditions/shingles/' },
       { label: 'DermNet: Herpes zoster (photos)', url: 'https://dermnetnz.org/topics/herpes-zoster' },
       { label: 'UKHSA: Exclusion periods', url: 'https://www.gov.uk/government/publications/health-protection-in-schools-and-other-childcare-facilities/public-health-exclusion-periods-in-children-and-young-peoples-settings' }
-    ],
-    note: 'The list of adults who qualify for an antiviral comes from NICE CKS, which could not be opened from the build environment. It was written from memory and needs checking against CKS.'
+    ]
   },
   {
     id: 'cellulitis',
@@ -256,6 +267,9 @@ window.RASH_DATA.push(
     level: 'urgent',
     ages: ['adult', 'child'],
     patterns: ['hot', 'fever'],
+    image: 'images/cellulitis-leg.jpg',
+    credit: 'John Campbell, CC0, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Cellulitis_leg_(44699140442).jpg',
     oneLine: 'One-sided, hot, tender, spreading redness. If both legs are red, it is probably not cellulitis.',
     recognise: [
       'Acute redness, warmth, swelling and tenderness, nearly always on one side. Legs first, then the face. Fever and malaise are variable.',
@@ -273,12 +287,13 @@ window.RASH_DATA.push(
     actions: [
       'Draw around the edge with a single-use skin marker and write the date and time (NICE NG141).',
       'Swab only if the skin is broken. Bloods and cultures if systemically unwell.',
-      'First-line antibiotic (NICE NG141): flucloxacillin for 5 to 7 days. Adults 500 mg to 1 g four times a day by mouth, or 1 to 2 g four times a day IV if severe. Children\'s doses are in NICE NG141 and the BNFC. Penicillin allergy: clarithromycin, or doxycycline in adults. Near the eyes or nose: co-amoxiclav. Check your local formulary.',
+      'First-line antibiotic (NICE NG141): flucloxacillin for 5 to 7 days. Adults 500 mg to 1 g four times a day by mouth, or 1 to 2 g four times a day IV if severe. Children by mouth (BNFC): 1 month to 1 year 62.5 to 125 mg, 2 to 9 years 125 to 250 mg, 10 to 17 years 250 to 500 mg, each four times a day for 5 to 7 days then review; IV 12.5 to 25 mg/kg every 6 hours (maximum 1 g a dose). Penicillin allergy: clarithromycin, or doxycycline in adults. Near the eyes or nose: co-amoxiclav. Check your local formulary.',
       'Analgesia and elevation. Treat athlete\'s foot and dry skin to reduce recurrence.'
     ],
     disposition: 'Refer to hospital if there are signs of a more serious illness (sepsis, necrotising fasciitis, orbital cellulitis, septic arthritis, osteomyelitis). Consider admission or IV therapy if severely unwell, very young or frail, immunosuppressed, the infection is near the eyes or nose, there is lymphangitis, or it is spreading despite oral antibiotics.',
     advice: ['Redness may spread a little past the line in the first day or two. Come back if it keeps spreading, you feel more unwell, or the pain becomes severe.'],
     sources: [
+      { label: 'BNFC: Flucloxacillin', url: 'https://bnfc.nice.org.uk/drugs/flucloxacillin/' },
       { label: 'NICE NG141: Cellulitis and erysipelas, antimicrobial prescribing', url: 'https://www.nice.org.uk/guidance/ng141/chapter/Recommendations' },
       { label: 'PCDS: Cellulitis and erysipelas (photos)', url: 'https://www.pcds.org.uk/clinical-guidance/cellulitis-and-erysipelas' },
       { label: 'DermNet: Cellulitis (photos)', url: 'https://dermnetnz.org/topics/cellulitis' }
@@ -307,23 +322,27 @@ window.RASH_DATA.push(
       'Keep away from the waiting room and from pregnant, newborn and immunosuppressed patients.',
       'Look for complications: bacterial skin infection (a lesion that becomes very painful, hot and spreading; think group A streptococcus and necrotising fasciitis), pneumonia, dehydration, unsteadiness or drowsiness.',
       'A fever that returns after day 3 or 4, or a child who becomes more unwell, suggests bacterial infection.',
-      'Aciclovir: IV for newborn babies, immunosuppressed patients and severe disease. Oral treatment is considered for adults and adolescents who present within 24 hours of the rash. Take specialist advice.',
+      'Aciclovir is not recommended for otherwise healthy children with uncomplicated chickenpox (NICE CKS).',
+      'Adults and adolescents aged 13 or over with a normal immune system who are not pregnant: consider oral aciclovir 800 mg five times a day for 7 days if seen within 24 hours of the rash, particularly if the illness is severe or the risk of complications is raised, for example in smokers (NICE CKS).',
+      'Newborn babies (first month), pregnant women and immunosuppressed patients with chickenpox: get immediate specialist advice. IV aciclovir doses are in the BNF and BNFC.',
+      'Symptoms (NICE CKS): paracetamol for pain or fever, calamine lotion for itch, and chlorphenamine for itch from 1 year of age.',
       'Pregnant, newborn or immunosuppressed contacts with no history of chickenpox need urgent advice about antiviral prophylaxis.'
     ],
     disposition: 'Most children go home with fluids, paracetamol and itch relief. Admit newborn babies, immunosuppressed patients and anyone with complications. Discuss a pregnant woman with chickenpox with obstetrics and infection specialists.',
     advice: [
-      'Do not give ibuprofen unless a doctor advises it, because it is linked with serious skin infections in chickenpox (NHS advice). No aspirin under 16.',
+      'Avoid ibuprofen and other NSAIDs, which are linked with serious skin infections in chickenpox (NHS and NICE CKS). No aspirin under 16.',
       'UKHSA: stay away from nursery or school until 5 days after the rash first appeared.',
       'Since 2026 children in the UK are offered the MMRV vaccine, which includes chickenpox, at 12 and 18 months.'
     ],
     sources: [
+      { label: 'NICE CKS: Chickenpox (revised October 2026)', url: 'https://cks.nice.org.uk/topics/chickenpox/' },
+      { label: 'BNFC: Aciclovir', url: 'https://bnfc.nice.org.uk/drugs/aciclovir/' },
       { label: 'NHS: Chickenpox', url: 'https://www.nhs.uk/conditions/chickenpox/' },
       { label: 'PCDS: Viral exanthems (photos)', url: 'https://www.pcds.org.uk/clinical-guidance/viral-exanthems' },
       { label: 'UKHSA: Viral rash in pregnancy', url: 'https://www.gov.uk/government/publications/viral-rash-in-pregnancy' },
       { label: 'UKHSA: Exclusion periods', url: 'https://www.gov.uk/government/publications/health-protection-in-schools-and-other-childcare-facilities/public-health-exclusion-periods-in-children-and-young-peoples-settings' },
       { label: 'DermNet: Chickenpox (photos)', url: 'https://dermnetnz.org/topics/chickenpox' }
-    ],
-    note: 'The aciclovir indications come from NICE CKS and the BNF, which could not be opened from the build environment. They were written from memory and need checking.'
+    ]
   },
   {
     id: 'syphilis-hiv',
@@ -361,6 +380,9 @@ window.RASH_DATA.push(
     level: 'urgent',
     ages: ['adult', 'child'],
     patterns: ['vesicle', 'pustule', 'fever', 'palms', 'mucosa'],
+    image: 'images/mpox-stages.jpg',
+    credit: 'UK Government (UKHSA), Open Government Licence v3.0, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Stages_of_monkeypox_lesion_development.jpg',
     oneLine: 'Flu-like illness with swollen lymph nodes, then firm deep-seated blisters and pustules, often genital or perianal.',
     recognise: [
       'Fever, headache, muscle and back ache and marked swelling of the lymph nodes. Swollen nodes help to tell it from chickenpox.',

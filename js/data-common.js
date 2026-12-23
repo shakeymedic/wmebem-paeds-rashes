@@ -84,13 +84,17 @@ window.RASH_DATA.push(
     mimics: ['Kawasaki disease (fever for 5 days, red eyes)', 'Toxic shock syndrome (shocked)', 'Measles', 'Viral rash', 'Drug rash', 'Staphylococcal scalded skin syndrome'],
     actions: [
       'Clinical diagnosis. A throat swab is taken when the diagnosis is uncertain or during an outbreak, as local guidance sets out.',
-      'Phenoxymethylpenicillin for 10 days is the usual first choice. Dose from the BNFC. Use the local alternative in penicillin allergy.',
-      'Scarlet fever is notifiable in England, Wales and Northern Ireland. Notify the local health protection team.',
+      'Phenoxymethylpenicillin for 10 days is first choice (NICE CKS). The BNFC oral doses are: 1 to 11 months 62.5 mg, 1 to 5 years 125 mg, 6 to 11 years 250 mg, 12 to 17 years 500 mg, each four times a day. The BNFC lists these for sore throat and does not have a separate scarlet fever entry.',
+      'Penicillin allergy (NICE CKS): from 6 months of age, azithromycin for 5 days or clarithromycin for 10 days; under 6 months, clarithromycin for 10 days; in pregnancy or within 28 days of childbirth, erythromycin for 10 days.',
+      'Admit if symptoms are severe, a serious complication is suspected, or the risk of complications is high (NICE CKS).',
+      'Scarlet fever is notifiable. NICE CKS says to notify the local health protection team within 3 days of suspecting it.',
       'An unwell child with scarlet fever may have invasive group A streptococcal infection. Look for sepsis, severe localised pain, pneumonia or empyema, and treat as sepsis.'
     ],
     disposition: 'Home if well.',
-    advice: ['Stay off nursery, school or work until 24 hours after the first dose of antibiotic. Finish the course. Chickenpox or flu at the same time as scarlet fever raises the risk of serious infection, so return if your child gets worse.'],
+    advice: ['Stay off nursery, school or work until 24 hours after the first dose of antibiotic. Finish the course. Come back if things get worse or are no better after 7 days. Chickenpox or flu at the same time as scarlet fever raises the risk of serious infection, so return if your child gets worse.'],
     sources: [
+      { label: 'NICE CKS: Scarlet fever (revised September 2024)', url: 'https://cks.nice.org.uk/topics/scarlet-fever/' },
+      { label: 'BNFC: Phenoxymethylpenicillin', url: 'https://bnfc.nice.org.uk/drugs/phenoxymethylpenicillin/' },
       { label: 'NHS: Scarlet fever', url: 'https://www.nhs.uk/conditions/scarlet-fever/' },
       { label: 'UKHSA: Scarlet fever, managing outbreaks in schools and nurseries', url: 'https://www.gov.uk/government/publications/scarlet-fever-managing-outbreaks-in-schools-and-nurseries' },
       { label: 'PCDS: Viral exanthems (includes scarlet fever)', url: 'https://www.pcds.org.uk/clinical-guidance/viral-exanthems' },
@@ -221,6 +225,9 @@ window.RASH_DATA.push(
     level: 'common',
     ages: ['child', 'adult'],
     patterns: ['palms', 'mucosa', 'ring'],
+    image: 'images/erythema-multiforme.jpg',
+    credit: 'James Heilman, MD, CC BY-SA 3.0, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Erythema_multiforme_minor_of_the_hand.jpg',
     oneLine: 'Target-shaped spots on the hands and feet, usually triggered by herpes simplex. Self-limiting, and distinct from SJS.',
     recognise: [
       'Sudden crops of round spots on the backs of the hands, palms, feet, forearms and face. Each stays put for a week or more.',
@@ -264,13 +271,14 @@ window.RASH_DATA.push(
     actions: [
       'Localised non-bullous impetigo, patient well (NICE NG153): hydrogen peroxide 1% cream two or three times a day for 5 days. If that is unsuitable, for example near the eyes, use fusidic acid 2% three times a day for 5 days.',
       'Widespread non-bullous impetigo: a short course of a topical or an oral antibiotic.',
-      'Bullous impetigo, or a patient who is unwell or at high risk of complications: an oral antibiotic. Flucloxacillin for 5 days is first choice (adults 500 mg four times a day; children\'s doses in the BNFC).',
+      'Bullous impetigo, or a patient who is unwell or at high risk of complications: an oral antibiotic. Flucloxacillin for 5 days is first choice (adults 500 mg four times a day; children by mouth from the BNFC: 1 month to 1 year 62.5 to 125 mg, 2 to 9 years 125 to 250 mg, 10 to 17 years 250 to 500 mg, each four times a day).',
       'Do not combine topical and oral antibiotics.',
       'Treat the underlying eczema or scabies.'
     ],
     disposition: 'Home. Refer if there are signs of deeper infection, widespread disease in a baby or an immunosuppressed patient.',
     advice: ['Stay off nursery, school or work until all the sores have formed scabs or until 2 days after starting an antibiotic (UKHSA). Wash hands, do not share towels, and do not pick.'],
     sources: [
+      { label: 'BNFC: Flucloxacillin', url: 'https://bnfc.nice.org.uk/drugs/flucloxacillin/' },
       { label: 'NICE NG153: Impetigo, antimicrobial prescribing', url: 'https://www.nice.org.uk/guidance/ng153/chapter/Recommendations' },
       { label: 'PCDS: Impetigo (photos)', url: 'https://www.pcds.org.uk/clinical-guidance/impetigo' },
       { label: 'UKHSA: Exclusion periods', url: 'https://www.gov.uk/government/publications/health-protection-in-schools-and-other-childcare-facilities/public-health-exclusion-periods-in-children-and-young-peoples-settings' },
@@ -313,6 +321,9 @@ window.RASH_DATA.push(
     level: 'common',
     ages: ['child', 'adult'],
     patterns: ['itchy', 'palms'],
+    image: 'images/scabies-hand.jpg',
+    credit: 'Gzzz, CC BY-SA 4.0, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Scabies_hand_and_fingers_2.jpg',
     oneLine: 'Intense itch, worse at night, with other people itching at home. Treat the patient and every close contact together.',
     recognise: [
       'Severe itch that is worse at night and after a bath. Ask who else at home, or in the care home, is itching.',
@@ -375,6 +386,9 @@ window.RASH_DATA.push(
     level: 'common',
     ages: ['child', 'adult'],
     patterns: ['ring'],
+    image: 'images/erythema-migrans.jpg',
+    credit: 'James Gathany, CDC, Public domain, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Bullseye_rash_linked_to_Lyme_disease.jpg',
     oneLine: 'A slowly expanding red ring at the site of a tick bite. Diagnose on sight and treat without a blood test.',
     recognise: [
       'A red patch that grows over days to weeks and may clear in the centre to give a ring or bull\'s-eye.',
@@ -433,6 +447,9 @@ window.RASH_DATA.push(
     level: 'common',
     ages: ['child', 'adult'],
     patterns: ['vesicle', 'mucosa', 'fever'],
+    image: 'images/herpes-labialis.jpg',
+    credit: 'Metju12, Public domain, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Herpes_labialis.jpg',
     oneLine: 'Grouped painful blisters on a red base. A first infection in a young child causes a very sore mouth and refusal to drink.',
     recognise: [
       'Primary gingivostomatitis: most cases are between 6 months and 5 years. Fever, swollen neck glands, red swollen bleeding gums, and many ulcers on the tongue, lips, gums and palate. Drooling and refusal to drink.',
@@ -442,7 +459,9 @@ window.RASH_DATA.push(
     ],
     mimics: ['Hand, foot and mouth disease', 'Herpangina (ulcers at the back of the mouth only)', 'Impetigo', 'Shingles (one dermatome)', 'Bacterial paronychia or pulp infection for whitlow'],
     actions: [
-      'Gingivostomatitis: assess hydration, give regular analgesia and fluids. Oral aciclovir is considered when the child is seen early or the illness is severe. Check your local guideline and the BNFC.',
+      'Gingivostomatitis: assess hydration, give paracetamol or ibuprofen and fluids. NICE CKS says to consider an oral antiviral for a first episode of oral herpes in a healthy person, and for immunosuppressed people, for at least 5 days. BNFC oral aciclovir for herpes simplex: 100 mg five times a day from 1 to 23 months, 200 mg five times a day from 2 years, usually for 5 days.',
+      'Do not routinely prescribe aciclovir cream or oral antivirals for ordinary cold sores in healthy people (NICE CKS).',
+      'Consider admission if the patient cannot swallow because of pain and risks dehydration, or is immunosuppressed with severe infection (NICE CKS).',
       'Do not incise a herpetic whitlow. Cover it and give analgesia.',
       'Eye involvement: same-day ophthalmology.',
       'Widespread lesions on eczema: treat as eczema herpeticum.',
@@ -451,6 +470,8 @@ window.RASH_DATA.push(
     disposition: 'Home if drinking. Admit a child who cannot maintain hydration.',
     advice: ['No exclusion from school is needed for cold sores (UKHSA). Do not kiss babies while you have a cold sore.'],
     sources: [
+      { label: 'NICE CKS: Herpes simplex, oral', url: 'https://cks.nice.org.uk/topics/herpes-simplex-oral/' },
+      { label: 'BNFC: Aciclovir', url: 'https://bnfc.nice.org.uk/drugs/aciclovir/' },
       { label: 'PCDS: Herpes simplex (photos)', url: 'https://www.pcds.org.uk/clinical-guidance/herpes-simplex' },
       { label: 'DermNet: Herpes simplex (photos)', url: 'https://dermnetnz.org/topics/herpes-simplex' },
       { label: 'NHS: Neonatal herpes', url: 'https://www.nhs.uk/conditions/neonatal-herpes/' }
@@ -463,6 +484,9 @@ window.RASH_DATA.push(
     level: 'common',
     ages: ['child', 'adult'],
     patterns: ['ring', 'scaly', 'itchy', 'lumps'],
+    image: 'images/tinea-corporis.jpg',
+    credit: 'Mohammad3021, CC0, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Tinea_corporis.jpg',
     oneLine: 'An itchy ring with a scaly raised edge. A boggy, pus-studded scalp swelling in a child is a kerion, not an abscess.',
     recognise: [
       'Body: one or a few round or oval patches with a red, scaly, raised edge and clearer centre, growing slowly. One-sided or asymmetrical.',
@@ -493,6 +517,9 @@ window.RASH_DATA.push(
     level: 'common',
     ages: ['child', 'adult'],
     patterns: ['scaly', 'itchy', 'ring'],
+    image: 'images/pityriasis-rosea.jpg',
+    credit: 'Aceofhearts1968, Public domain, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Pityriasis_rosea-4.jpg',
     oneLine: 'One larger scaly patch, then many small oval ones on the trunk a few days later. Harmless and self-limiting.',
     recognise: [
       'Mostly ages 10 to 35. A herald patch comes first: a single pink-red oval patch of 2 to 5 cm with fine scale and a sharp edge.',
@@ -515,6 +542,9 @@ window.RASH_DATA.push(
     level: 'common',
     ages: ['child', 'adult'],
     patterns: ['scaly'],
+    image: 'images/guttate-psoriasis.jpg',
+    credit: 'Clyde.Barroww, CC0, cropped, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Guttate_psoriasis_on_the_flanks.jpg',
     oneLine: 'A sudden shower of small scaly spots on the trunk a week or so after a sore throat.',
     recognise: [
       'Children and young adults. Typically 7 to 10 days after a streptococcal throat infection.',
@@ -560,6 +590,9 @@ window.RASH_DATA.push(
     level: 'common',
     ages: ['adult', 'child'],
     patterns: ['lumps', 'hot'],
+    image: 'images/erythema-nodosum.jpg',
+    credit: 'Doc James, CC BY-SA 4.0, via Wikimedia Commons',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:EN2021.jpg',
     oneLine: 'Crops of hot, tender, red lumps on both shins that fade like bruises. Look for the cause.',
     recognise: [
       'Tender, warm, red lumps of 1 to 5 cm on the front of both lower legs, sometimes the thighs and forearms. They are easier to feel than to see.',
