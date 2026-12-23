@@ -1,0 +1,26 @@
+# Rashes in the ED: adults and children
+
+An EM Evidence educational aid. Static site, no build step and no third-party scripts.
+
+## Ways to find a rash
+
+- **Start**: red flags to check before naming the rash.
+- **Step by step**: click through descriptions with example pictures to reach the most likely diagnoses and the ones not to miss (`js/finder.js`).
+- **Browse**: by urgency, by pattern, or by search.
+- **Describe and refer**: terms, notifiable diseases and school exclusion.
+
+## Editing content
+
+Each rash is one object in `js/data-emergency.js`, `js/data-urgent.js` or `js/data-common.js`. Every card lists its sources. A card with a `note` field shows a "Check before relying on this page" warning: these are the parts not yet checked against a UK source.
+
+After editing, bump `CACHE` in `sw.js` and `REVIEWED` in `js/app.js`.
+
+## Pictures
+
+- Photos in `images/` are from Wikimedia Commons; credit and licence are shown under each photo and in the footer.
+- Pattern drawings (`js/art.js`) are our own work and show each pattern on lighter and darker skin.
+- PCDS and DermNet text and images are their owners' copyright. Content here is written in our own words and links to them; their images are not reused.
+
+## Sources
+
+PCDS, DermNet, NICE (NG240, NG143, NG153, NG141, NG95, CG57 and others), UKHSA, NHS, Resuscitation Council UK. NICE CKS and the BNF could not be read when this was written (December 2026), so doses appear only where a readable guideline gives them.

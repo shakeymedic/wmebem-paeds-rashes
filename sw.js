@@ -1,0 +1,34 @@
+/* Offline cache for Rashes in the ED. Change CACHE when any file below changes. */
+const CACHE = 'ed-rashes-v1';
+const FILES = [
+  './', 'index.html', 'css/app.css', 'manifest.webmanifest',
+  'js/theme-init.js', 'js/art.js', 'js/data-emergency.js', 'js/data-urgent.js', 'js/data-common.js', 'js/finder.js', 'js/app.js', 'sw-register.js',
+  'images/emevidence-logo.png', 'icons/icon-192.png',
+  'images/meningococcal-septicaemia.jpg', 'images/sjs-mucosal.jpg', 'images/eczema-herpeticum.jpg', 'images/kawasaki-strawberry-tongue.jpg',
+  'images/ssss.jpg', 'images/scarlet-fever.jpg', 'images/hand-foot-mouth.jpg', 'images/slapped-cheek.jpg', 'images/chickenpox.jpg',
+  'images/hsp.jpg', 'images/urticaria.jpg', 'images/impetigo.jpg'
+];
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', (event) => {
+  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+// Network first, so clinical content is always the newest when online; the cache is the fallback when offline or slow.
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      const fresh = await Promise.race([fetch(req), new Promise((_, reject) => setTimeout(() => reject(new Error('slow')), 4000))]);
+      if (fresh && fresh.ok) cache.put(req, fresh.clone());
+      return fresh;
+    } catch (err) {
+      const hit = await cache.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      if (req.mode === 'navigate') return cache.match('index.html');
+      throw err;
+    }
+  })());
+});
