@@ -102,6 +102,7 @@ window.RASH_FINDER = {
       { label: 'Dry or scaly patches', desc: 'Flaky, rough', art: 'scaly', next: 'sc' },
       { label: 'Rings or targets', desc: 'Circles, bull\'s-eyes', art: 'ring', next: 'rg' },
       { label: 'Firm bumps or lumps', desc: 'Solid to the touch', art: 'lumps', next: 'lu' },
+      { label: 'Rash in the nappy area of a baby', desc: 'Red, sore skin under the nappy', art: 'macpap', likely: ['nappy-rash'], dontMiss: ['ssss', 'kawasaki', 'scabies', 'bruising-safeguarding', 'eczema-herpeticum'] },
       { label: 'Red all over', desc: 'Most of the skin', art: 'redall', likely: ['erythroderma', 'scarlet-fever', 'drug-rash'], dontMiss: ['sjs-ten', 'toxic-shock', 'dress', 'ssss', 'kawasaki', 'pustular'] }
     ]
   },
