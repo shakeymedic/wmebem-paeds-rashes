@@ -682,5 +682,57 @@ window.RASH_DATA.push(
       { label: 'PCDS: Viral exanthems (includes Gianotti-Crosti)', url: 'https://www.pcds.org.uk/clinical-guidance/viral-exanthems' },
       { label: 'DermNet: Papular acrodermatitis of childhood (photos)', url: 'https://dermnetnz.org/topics/papular-acrodermatitis-of-childhood' }
     ]
+  },
+  {
+    id: 'nappy-rash',
+    name: 'Nappy rash',
+    aka: 'Napkin dermatitis, irritant nappy dermatitis, diaper rash',
+    level: 'common',
+    ages: ['child'],
+    patterns: ['macpap', 'pustule', 'scaly'],
+    oneLine: 'Red, sore skin where the nappy touches, with the skin creases spared. Look for thrush, bacterial infection and the few serious mimics.',
+    recognise: [
+      'Irritant nappy rash: well-defined redness with scattered small bumps on the skin that touches the nappy (buttocks, genitals, lower tummy, upper thighs). The groin creases and the cleft between the buttocks are spared.',
+      'It can look glazed when new and finely scaly when it has lasted. Severe rash can erode or ulcerate, and the baby is sore and unsettled at nappy changes.',
+      'Thrush (candida): sharply edged bright red patches that go into the skin creases, with small bumps or pus spots beyond the edge (satellite spots) and a rim of scale. Look in the mouth for thrush as well.',
+      'Bacterial infection: marked redness with oozing, pus spots, blisters or crusts.',
+      'Ask about recent diarrhoea or antibiotics, how often the nappy is changed, wipes and creams used, and what has been tried.'
+    ],
+    darkSkin: 'Redness may look dark brown, purple or grey. Shine, swelling, soreness and the sparing of the creases are more reliable than colour.',
+    mimics: [
+      'Seborrhoeic dermatitis (yellow scale, cradle cap, creases involved, baby not bothered)',
+      'Atopic eczema (dry skin and rash elsewhere)',
+      'Perianal streptococcal infection (bright red, sharply edged ring around the anus, painful stools)',
+      'Scabies', 'Psoriasis', 'Ringworm', 'Heat rash', 'Allergic contact dermatitis',
+      'Eczema herpeticum (painful uniform blisters, unwell)',
+      'Staphylococcal scalded skin syndrome (tender peeling skin, fever)',
+      'Kawasaki disease (peeling in the nappy area with prolonged fever)',
+      'Zinc deficiency (rash around the mouth and bottom, diarrhoea, poor growth)'
+    ],
+    actions: [
+      'No tests are needed for a typical rash. Consider a skin swab if it is severe or infection is suspected (NICE CKS).',
+      'Mild redness, baby not bothered: a barrier preparation applied thinly at each nappy change, such as zinc and castor oil ointment or white soft paraffin.',
+      'Inflamed and sore, aged 1 month or over: consider hydrocortisone 1% cream once a day until settled, for 7 days at most, with the barrier preparation applied a few minutes afterwards (NICE CKS).',
+      'Thrush suspected or confirmed: a topical imidazole cream (clotrimazole, econazole or miconazole), and stop the barrier preparation until it has settled (NICE CKS).',
+      'Bacterial infection suspected or confirmed: oral flucloxacillin for 7 days, or clarithromycin for 7 days in penicillin allergy (NICE CKS). Doses are in the BNFC.'
+    ],
+    disposition: 'Home with GP review if it is not settling. Refer to paediatrics the same day if the baby is unwell or febrile, the skin is blistering or peeling, or you have a safeguarding concern. CKS advises considering a paediatric dermatology referral when the diagnosis is uncertain, the rash persists despite treatment, or severe episodes keep returning.',
+    advice: [
+      'Leave the nappy off for as long as you can. Change it every 2 to 3 hours, and as soon as possible after it is wet or soiled.',
+      'Clean with water or fragrance-free and alcohol-free wipes, and pat dry gently.',
+      'Bath once a day. Avoid soap, bubble bath, lotions and talcum powder.',
+      'Use a well-fitting, highly absorbent nappy. See your GP if it is no better in a few days, or sooner if the baby becomes unwell or the skin blisters.'
+    ],
+    pitfalls: [
+      'Using a barrier cream alone when the creases are involved and there are satellite spots: that pattern is thrush and needs an antifungal.',
+      'Missing a scald or burn. A sharply edged red or blistered area that does not fit the nappy pattern, or a story that does not fit, needs a safeguarding assessment.',
+      'A rash that will not clear with good treatment needs another diagnosis considered, including a weak immune system (NICE CKS).'
+    ],
+    sources: [
+      { label: 'NICE CKS: Nappy rash (last revised May 2024)', url: 'https://cks.nice.org.uk/topics/nappy-rash/' },
+      { label: 'NHS: Nappy rash', url: 'https://www.nhs.uk/conditions/baby/caring-for-a-newborn/nappy-rash/' },
+      { label: 'DermNet: Napkin dermatitis (photos)', url: 'https://dermnetnz.org/topics/napkin-dermatitis' }
+    ],
+    note: 'There is no photo on this card because any photo of nappy rash shows a baby\'s genitals. The DermNet link has pictures.'
   }
 );

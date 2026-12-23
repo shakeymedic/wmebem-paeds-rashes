@@ -1,5 +1,5 @@
 /* Offline cache for Rashes in the ED. Change CACHE when any file below changes. */
-const CACHE = 'ed-rashes-v5';
+const CACHE = 'ed-rashes-v6';
 const FILES = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest',
   'js/theme-init.js', 'js/art.js', 'js/data-emergency.js', 'js/data-urgent.js', 'js/data-common.js', 'js/finder.js', 'js/app.js', 'sw-register.js',

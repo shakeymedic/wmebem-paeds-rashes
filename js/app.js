@@ -106,15 +106,56 @@
   /* ---------- Browse ---------- */
   var state = { q: '', age: 'all', pattern: '', level: '' };
 
+  /* Search: every word typed must be found. A word matches if it appears in the text,
+     or if it is one letter out (two for long words) from a word in the text, so that
+     'menigitis' still finds meningitis. rank() is 0 for no match; higher is better. */
+  function near(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return false;
+    var prev = [], cur = [], i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i]; var best = i;
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+        if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) cur[j] = Math.min(cur[j], prev2[j - 2] + 1);
+        if (cur[j] < best) best = cur[j];
+      }
+      if (best > max) return false;
+      var prev2 = prev; prev = cur;
+    }
+    return prev[b.length] <= max;
+  }
+  function hit(word, text) {
+    if (text.indexOf(word) > -1) return true;
+    if (word.length < 5) return false;
+    var max = word.length >= 9 ? 2 : 1, ws = text.split(/[^a-z0-9]+/);
+    for (var i = 0; i < ws.length; i++) if (ws[i].length >= 4 && near(word, ws[i], max)) return true;
+    return false;
+  }
+  var hayCache = {};
+  function hay(r) {
+    if (!hayCache[r.id]) {
+      var pats = r.patterns.map(function (p) { var x = patternOf(p); return x ? x.label + ' ' + x.hint : ''; }).join(' ');
+      hayCache[r.id] = [(r.name + ' ' + (r.aka || '')).toLowerCase(),
+        (r.oneLine + ' ' + r.recognise.join(' ') + ' ' + (r.mimics || []).join(' ') + ' ' + pats + (r.patterns.indexOf('nonblanch') > -1 ? ' non-blanching petechial glass test' : '')).toLowerCase()];
+    }
+    return hayCache[r.id];
+  }
+  function rank(r) {
+    if (!state.q) return 1;
+    var h = hay(r), words = state.q.toLowerCase().split(/\s+/).filter(Boolean), inName = 0;
+    for (var i = 0; i < words.length; i++) {
+      if (hit(words[i], h[0])) inName++;
+      else if (!hit(words[i], h[1])) return 0;
+    }
+    return 1 + inName;
+  }
+
   function matches(r) {
     if (state.age !== 'all' && r.ages.indexOf(state.age) === -1) return false;
     if (state.pattern && r.patterns.indexOf(state.pattern) === -1) return false;
     if (state.level && r.level !== state.level) return false;
-    if (state.q) {
-      var hay = (r.name + ' ' + (r.aka || '') + ' ' + r.oneLine + ' ' + r.recognise.join(' ') + ' ' + (r.mimics || []).join(' ')).toLowerCase();
-      var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-      for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) === -1) return false;
-    }
+    if (state.q && rank(r) === 0) return false;
     return true;
   }
 
@@ -123,6 +164,10 @@
     if (!out) return;
     var found = DATA.filter(matches);
     var html = '<p class="muted" role="status">' + found.length + ' of ' + DATA.length + ' rashes shown</p>';
+    var named = state.q ? found.filter(function (r) { return rank(r) > 1; }) : [];
+    if (named.length && named.length < found.length) {
+      html += '<section class="group"><h2>Best matches by name</h2><div class="grid">' + named.map(tile).join('') + '</div></section>';
+    }
     LEVEL_ORDER.forEach(function (lv) {
       var group = found.filter(function (r) { return r.level === lv; }).sort(function (a, b) { return a.name.localeCompare(b.name); });
       if (!group.length) return;
