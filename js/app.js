@@ -42,6 +42,25 @@
       '<span class="chips"><span class="chip lv">' + LEVELS[r.level].label + '</span><span class="chip">' + ageLabel(r) + '</span></span></span></a>';
   }
 
+  /* ---------- Load check ---------- */
+  /* If any file failed to load, cards would silently vanish from the lists and shortlists.
+     Check that every part arrived and every card named in the finder exists before showing anything. */
+  function loadedFully() {
+    if (typeof window.rashArt !== 'function' || !PATTERNS.length || !FINDER.start || !DATA.length) return false;
+    return Object.keys(FINDER).every(function (k) {
+      return FINDER[k].options.every(function (o) {
+        return (!o.next || FINDER[o.next]) && (o.likely || []).concat(o.dontMiss || []).every(function (id) { return byId[id]; });
+      });
+    });
+  }
+  var complete = loadedFully();
+  function renderIncomplete() {
+    view.innerHTML = '<section class="panel alert-panel" role="alert"><h1>This guide did not load completely</h1>' +
+      '<p>Part of the guide is missing, so no rashes are shown. Check your connection and try again. Do not wait for this guide if the patient is unwell: get senior help now.</p>' +
+      '<p><button id="retry" class="btn btn-red" type="button">Try again</button></p></section>';
+    document.getElementById('retry').addEventListener('click', function () { location.reload(); });
+  }
+
   /* ---------- Start screen ---------- */
   function renderHome() {
     var flags = (window.RASH_REDFLAGS || []).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
@@ -62,6 +81,8 @@
       '<li><strong>Are the mouth, eyes or genitals involved?</strong> Erosions point to SJS/TEN, herpes and hand, foot and mouth disease. Red eyes and lips without erosions point to Kawasaki disease and measles.</li>' +
       '<li><strong>What is the story?</strong> New medicines in the last 8 weeks, contacts, travel, immunisations, immune status, pregnancy, and who else is itching.</li>' +
       '</ol></section>';
+    /* By name promises a search of every rash, so clear any filters left from an earlier visit. */
+    view.querySelector('.way[href="#/browse/search"]').addEventListener('click', function () { state.q = ''; state.age = 'all'; state.pattern = ''; state.level = ''; });
   }
 
   /* ---------- Step-by-step finder ---------- */
@@ -297,13 +318,23 @@
     return true;
   }
 
-  var lastList = '#/';
+  /* Each card's history entry stores { back: steps back to its list, direct: true if opened from a direct link }.
+     Closing a card goes back to the list already in the history, so browser Back does not reopen the card.
+     A direct link has no list behind it, so its entry is replaced instead. */
+  var leavingDirect = false;
+  function markCard(first) {
+    if (history.state && typeof history.state.back === 'number') return;
+    history.replaceState(first ? { back: 0, direct: true } : { back: shown.back + 1, direct: shown.direct }, '');
+  }
+  var shown = { back: 0, direct: false };
   function closeCard() {
     if (dialog.open) dialog.close();
   }
   dialog.addEventListener('close', function () {
     document.title = 'Rashes in the ED: adults and children | EM Evidence';
-    if (location.hash.indexOf('#/rash/') === 0) { returning = true; location.hash = lastList; }
+    if (location.hash.indexOf('#/rash/') !== 0) return;
+    if (shown.direct && !shown.back) { history.replaceState(null, '', rendered); shown = { back: 0, direct: false }; }
+    else { leavingDirect = shown.direct; history.go(-shown.back); }
   });
   document.getElementById('card-close').addEventListener('click', closeCard);
   dialog.addEventListener('click', function (e) { if (e.target === dialog) closeCard(); });
@@ -315,21 +346,25 @@
     });
   }
   var rendered = '';
-  var returning = false;
   function route() {
+    if (!complete) { renderIncomplete(); return; }
     var parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     var top = parts[0] || 'home';
     if (top === 'rash') {
-      if (!rendered) { renderHome(); setTab('home'); rendered = '#/'; }
-      if (!openCard(parts[1])) location.hash = '#/';
+      if (leavingDirect) { leavingDirect = false; history.replaceState(null, '', rendered); shown = { back: 0, direct: false }; return; }
+      var first = !rendered;
+      if (first) { renderHome(); setTab('home'); rendered = '#/'; }
+      if (!openCard(parts[1])) { location.hash = '#/'; return; }
+      markCard(first);
+      shown = history.state;
       return;
     }
+    leavingDirect = false;
+    shown = { back: 0, direct: false };
     if (dialog.open) dialog.close();
-    /* Closing a card returns to the list already on screen: keep the reader's place. */
-    if (returning && (location.hash || '#/') === rendered) { returning = false; return; }
-    returning = false;
-    lastList = location.hash || '#/';
-    rendered = lastList;
+    /* Leaving a card returns to the list already on screen: keep the reader's place. */
+    if ((location.hash || '#/') === rendered) return;
+    rendered = location.hash || '#/';
     if (top === 'find') { setTab('find'); renderFind(parts.slice(1)); }
     else if (top === 'browse') {
       if (parts[1] === 'level' && LEVELS[parts[2]]) { state.level = parts[2]; state.pattern = ''; state.q = ''; state.age = 'all'; }
@@ -342,6 +377,14 @@
     if (!(top === 'browse' && parts[1] === 'search')) document.getElementById('main').focus({ preventScroll: true });
   }
   window.addEventListener('hashchange', route);
+
+  /* The router reads the hash, so "Skip to content" moves focus without changing it. */
+  document.querySelector('.skip').addEventListener('click', function (e) {
+    e.preventDefault();
+    var main = document.getElementById('main');
+    main.focus({ preventScroll: true });
+    main.scrollIntoView();
+  });
 
   /* ---------- Theme, footer ---------- */
   document.getElementById('theme-toggle').addEventListener('click', function () {
